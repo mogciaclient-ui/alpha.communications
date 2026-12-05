@@ -1,0 +1,119 @@
+.page :global(.productHero){width:auto!important;margin:40px clamp(24px,4vw,64px) 0!important;padding:40px!important;border-radius:32px;background:#F1FAFE}
+.page :global(.productHero nav){display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px;font-size:12px;color:#0E5FA3}
+.page :global(.productHero nav a){color:inherit;text-decoration:none}
+.page :global(.productHeroGrid){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:40px}
+.page :global(.productHeroCopy){min-width:0}
+.page :global(.productHero h1){margin:0 0 24px;font-size:clamp(28px,3.2vw,44px);font-weight:700;line-height:1.5;letter-spacing:-.035em;overflow-wrap:anywhere}
+.page.page :global(.productHero .productLead){font-size:20px;font-weight:500;color:#0E5FA3;margin:0 0 16px}
+.page :global(.productHeroArt){position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0}
+.page :global(.productHeroArt::before){content:"";position:absolute;inset:0;border-radius:50%;background:#DDF2FD}
+.page :global(.productHeroArt::after){content:"";position:absolute;right:0;top:5%;width:17%;aspect-ratio:1;border-radius:50%;background:#3DB8F5}
+.page :global(.productImagePlaceholder){display:block!important;position:relative;width:80%;aspect-ratio:1.25;border-radius:24px;background:#FFFFFF}
+.page :global(.productFeatures),.page :global(.productRelated){padding-block:72px!important}
+.page :global(.productFeatureGrid){display:grid;gap:40px;margin-top:40px}
+.page :global(.productFeatureGrid article){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:40px;min-width:0}
+.page :global(.productFeatureArt){display:grid;place-items:center;aspect-ratio:1.45;min-width:0;border-radius:28px;background:#DDF2FD}
+.page :global(.productFeatureArt .productImagePlaceholder){width:76%;aspect-ratio:1.5;background:#F1FAFE}
+.page :global(.productFeatureCopy){padding:24px 0;min-width:0}
+.page :global(.productFeatureGrid article:nth-child(even) .productFeatureArt){order:2;background:#F1FAFE}
+.page :global(.productFeatureGrid article:nth-child(even) .productImagePlaceholder){background:#DDF2FD}
+.page :global(.productFeatureGrid article small){display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#3DB8F5;color:white;font-family:Arial,sans-serif;font-size:16px;font-weight:400;margin-bottom:20px}
+.page :global(.productFeatureGrid h3){font-size:18px;font-weight:500;line-height:1.8;margin:0 0 12px;color:#222}
+.page :global(.productFeatureGrid p){margin:0}
+.page :global(.productFeatureGrid ul){padding:20px 0 0;margin:20px 0 0;border-top:1px solid #DDF2FD;list-style:none;font-size:14px;line-height:2}
+.page :global(.productFeatureGrid li){position:relative;padding-left:18px;margin-top:6px}
+.page :global(.productFeatureGrid li::before){content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:#3DB8F5}
+.page :global(.productRelated nav){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:28px}
+.page :global(.productRelated nav a){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:16px;background:#DDF2FD;color:#0E5FA3;text-decoration:none;font-size:14px;line-height:1.8}
+.page :global(.productRelated nav a .productRelatedArrow){display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#FFFFFF}
+.page :global(.productBackWrap){margin-top:32px}
+.page :global(.productBackWrap .productBack){text-decoration:none}
+.page :global(.productBackWrap .productBack:hover){color:#FFFFFF}
+.page :global(.productRelated a:hover){color:#222}
+@media(max-width:1024px){
+.page :global(.productHeroGrid){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.page :global(.productHeroArt){width:88%;max-width:280px;justify-self:center}
+.page :global(.productFeatureGrid){gap:28px;margin-top:28px}
+.page :global(.productFeatureGrid article){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px}
+.page :global(.productFeatureArt){width:100%;max-width:360px;justify-self:center;aspect-ratio:1.8}
+.page :global(.productFeatureCopy){padding:12px 0}
+.page :global(.productFeatures),.page :global(.productRelated){padding-block:48px!important}
+}
+@media(max-width:800px){
+.page :global(.productHero){margin:24px 24px 0!important;padding:28px 24px!important}
+.page :global(.productHeroArt){max-width:240px}
+.page :global(.productHero nav){margin-bottom:24px}
+.page.page :global(.productHero .productLead){font-size:18px}
+.page :global(.productFeatures),.page :global(.productRelated){padding-block:40px!important}
+}
+@media(max-width:600px){
+.page :global(.productHeroGrid){grid-template-columns:1fr}
+.page :global(.productHeroArt){width:60%;max-width:210px}
+.page :global(.productFeatureGrid article){grid-template-columns:1fr;gap:0}
+.page :global(.productFeatureGrid article:nth-child(even) .productFeatureArt){order:0}
+.page :global(.productFeatureCopy){padding:16px 0 0}
+}
+@media(max-width:500px){.page :global(.productRelated nav){grid-template-columns:1fr}.page :global(.productImagePlaceholder){border-radius:18px}.page :global(.productFeatureGrid){gap:28px}}
+
+@media(max-width:500px){
+.page :global(.productHeroArt){width:60%;max-width:180px}
+.page :global(.productFeatureArt){width:88%;max-width:280px}
+.page :global(.productHeroGrid){gap:16px}
+.page :global(.productHero h1){margin-bottom:16px}
+.page :global(.productFeatureGrid article small){margin-bottom:12px}
+.page :global(.productFeatureGrid ul){padding-top:14px;margin-top:14px}
+.page :global(.productFeatures),.page :global(.productRelated){padding-block:32px!important}
+.page.page :global(#contact .top4ContactForm){padding:20px 16px}
+.page.page :global(#contact .top4ContactForm>span){font-size:18px;gap:10px}
+.page :global(.productHero h1),.page :global(.productHero .productLead){text-wrap:balance}
+}
+
+.page :global(.productHeroIcon){position:relative;display:block;width:58%;height:auto;color:#0E5FA3;transform:none}
+
+.page :global(.productRelatedHeading){display:flex;align-items:center;gap:24px;margin-bottom:32px}
+.page :global(.productRelatedMark){display:grid;place-items:center;flex-shrink:0;width:80px;height:80px;border-radius:50%;background:#DDF2FD;position:relative}
+.page :global(.productRelatedMark::after){content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#3DB8F5;right:-2px;top:0}
+.page :global(.productRelatedMarkIcon){display:block;width:48px;height:48px;color:#0E5FA3}
+.page :global(.productRelatedHeading .service4SectionLabel){margin-bottom:8px}
+.page :global(.productRelatedHeading h2){margin:0}
+.page :global(.productRelatedHeading h2>span){color:#0E5FA3}
+.page :global(.productRelatedIcon){flex-shrink:0;width:42px;height:42px;padding:7px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;color:#0E5FA3}
+.page :global(.productRelated nav a){justify-content:flex-start;padding:12px 16px;gap:14px}
+.page :global(.productRelated nav a b){flex:1;min-width:0;font-weight:500}
+.page :global(.productRelatedArrow){margin-left:auto}
+@media(max-width:600px){.page :global(.productRelatedHeading){gap:16px}.page :global(.productRelatedMark){width:52px;height:52px}.page :global(.productRelatedMarkIcon){width:34px;height:34px}.page :global(.productRelatedMark::after){width:12px;height:12px}.page :global(.productRelatedHeading h2){font-size:24px!important}.page :global(.productRelatedHeading h2>span){display:block}.page :global(.productRelatedIcon){width:38px;height:38px}}
+
+.page :global(.productRelated nav .productRelatedSecurity){gap:8px;padding-inline:12px}
+.page :global(.productRelatedSecurity b){white-space:nowrap;font-size:inherit;letter-spacing:normal}
+.page :global(.productRelated nav .productRelatedSecurity .productRelatedArrow){width:24px;height:24px}
+@media(min-width:501px) and (max-width:1100px){.page :global(.productRelated nav){grid-template-columns:1fr}}
+@media(max-width:600px){
+.page :global(.productRelated nav .productRelatedSecurity){padding-inline:8px;gap:6px}
+.page :global(.productRelated nav .productRelatedSecurity .productRelatedArrow){width:18px;height:18px}
+}
+@media(max-width:350px){
+.page :global(.productRelated){padding-inline:4px!important}
+.page :global(.productRelated nav .productRelatedSecurity){padding-inline:6px;gap:4px}
+.page :global(.productRelated nav .productRelatedSecurity .productRelatedArrow){display:none}
+}
+
+/* 装飾は画像の外に置き、白い画像背景との重なりを避ける。 */
+.page.page :global(.productFeatureArt.productActualArt){position:relative;isolation:isolate;aspect-ratio:auto;padding:40px 0 8px;background:transparent!important;border-radius:0;text-decoration:none}
+.page :global(.productActualArt::before){content:"";position:absolute;z-index:-1;left:0;top:0;width:28px;aspect-ratio:1;border-radius:50%;background:#DDF2FD}
+.page :global(.productActualArt::after){content:"";position:absolute;z-index:-1;left:40px;top:8px;width:12px;height:12px;border-radius:50%;background:#3DB8F5}
+.page :global(.productFeatureGrid article:nth-child(even) .productActualArt::before){left:auto;right:0}
+.page :global(.productFeatureGrid article:nth-child(even) .productActualArt::after){left:auto;right:40px}
+.page :global(.productActualArt img){display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:12px;background:#FFFFFF;position:relative}
+.page :global(.productActualArt:focus-visible){outline:2px solid #0E5FA3;outline-offset:4px}
+.page :global(.productFeatureGrid article.productFeatureTextOnly){grid-template-columns:1fr;padding:24px 28px;border-radius:24px;background:#F1FAFE}
+.page :global(.productFeatureTextOnly .productFeatureCopy){padding:0}
+@media(max-width:1024px){.page :global(.productActualArt img){max-height:280px}}
+@media(max-width:600px){.page :global(.productActualArt img){max-height:240px}.page :global(.productFeatureArt.productActualArt){padding:40px 0 8px}.page :global(.productFeatureGrid article.productFeatureTextOnly){padding:24px}}
+
+.page :global(.productBackWrap .productBack>span){transform:scaleX(-1)!important}
+.page :global(.productBackWrap){max-width:260px}
+/* 共通ボタンの文字・アイコンを縮めず、長い商品名には1列を確保する。 */
+@media(max-width:1100px){.page :global(.productRelated nav){grid-template-columns:1fr}}
+@media(max-width:350px){.page :global(.productRelated){padding-inline:4px!important}.page :global(.productRelated nav a){padding-inline:6px!important;gap:4px!important}}
+
+.page :global(.productHeroLogo){display:block;position:relative;width:72%;max-height:260px;height:auto;object-fit:contain;border-radius:18px}

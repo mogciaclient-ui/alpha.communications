@@ -38,12 +38,10 @@ const pages:Record<string,Demo4PageContent>={
   ],related:{eyebrow:"IT INFRASTRUCTURE",title:"ITインフラ",text:"UTMやウイルス対策、不正アクセス対策など、情報セキュリティの対策はこちらでご紹介しています。",href:"/service/category/it_support"}},
   "service/axcel":{eyebrow:"MANAGEMENT SUPPORT",title:"経営支援 AXCEL",lead:"先進技術と専門知識を、経営の力へ。",description:"専門知識を持つスタッフが定期的に訪問し、売上拡大、新規事業、人材確保、社内規定の策定など、経営に関する課題を継続して支援します。",visual:"AXCEL",hideIntro:true,points:sharedPoints("AXCELの経営支援"),cta:{label:"AXCELを相談する",href:"/contact"}},
   "service/ai-products":{eyebrow:"AI PRODUCTS",title:"AIプロダクト",lead:"毎日の仕事を、AIでもっと軽く。",description:"業務内容に合うAI活用と自動化を提案し、繰り返し作業の負担を減らします。",visual:"AI PRODUCTS",points:sharedPoints("AIプロダクトの活用"),cta:{label:"AI活用を相談する",href:"/contact"}},
-  "service/category/business_support":{eyebrow:"BUSINESS INFRASTRUCTURE",title:"ビジネスインフラサポート",lead:"毎日の仕事を、もっと使いやすく。",description:"電話や複合機など、業務の土台となる機器を働き方に合わせて整えます。",visual:"BUSINESS SUPPORT",points:sharedPoints("ビジネスインフラ"),cta:{label:"サービスを相談する",href:"/contact"},services:[
+  "service/category/business_support":{eyebrow:"BUSINESS INFRASTRUCTURE",title:"ビジネスインフラ",lead:"毎日の仕事を、もっと使いやすく。",description:"電話や複合機など、業務の土台となる機器を働き方に合わせて整えます。",visual:"BUSINESS SUPPORT",points:sharedPoints("ビジネスインフラ"),cta:{label:"サービスを相談する",href:"/contact"},services:[
     {id:"business-phone",label:"BUSINESS PHONE",title:"ビジネスフォン",lead:"オフィスの業務効率化を進める、NTT西日本のビジネスフォン。",text:"利用人数や拠点、電話の受け方に合わせて、Smart Netcommunityシリーズから最適な機種をご提案します。",points:["αZXⅡ typeS/M：クラウドサービスとの連携、音声AIによる通話内容のテキスト化、着信応答業務の効率化","αZX typeL：外線最大144ch・内線最大480台。スマホ連携や拠点間連携で中〜大規模オフィスに","αZX Home：SOHOや店舗併設住宅に。お店用と住宅用の使い分け、留守番電話・録音通知機能"]},
     {id:"multifunction-printer",label:"PRINTER & FAX",title:"複合機・コピー機・FAX",lead:"オフィスワークと文書管理を、もっと効率的に。",text:"FAX・コピー・プリンタ・スキャナなどの機能で、オフィスの文書管理を効率化します。",points:["ビジネス複合機 OFISTARシリーズ：さまざまなクラウドサービスとつながり、外出先でも同じように情報を扱えます","ビジネスFAX：多彩なセキュリティ機能を搭載した感熱紙ファクス","コスト削減の対策で、オフィスや店舗のムダな経費を見直します"]},
     {id:"oa-equipment",label:"OA EQUIPMENT",title:"その他OA機器",lead:"必要な設備を、まとめて整える。",text:"業務内容やオフィス環境に合わせて各種OA機器を選定し、設置から使い始めまで一括して対応します。"},
-    {id:"alpha-hikari",label:"ALPHA HIKARI",title:"光回線「アルファ光」",lead:"今の回線はそのままに、通信費を見直す。",text:"NTT西日本の「フレッツ光」の提供を受け、アルファコミュニケーションズのオリジナル料金でご提供する光回線サービスです。",points:["現在ご利用中の回線はそのまま","光回線の安定した品質はそのままに、通信費のコストを削減"]},
-    {id:"alpha-mobile",label:"ALPHA MOBILE",title:"携帯料金の見直し「アルファモバイル」",lead:"携帯の料金プランを、定期的に見直す。",text:"携帯の料金プランは毎年更新されています。アルファモバイルでは、ご利用状況に合わせて最適な料金プランをご提案します。"},
   ]},
   "service/category/it_support":{eyebrow:"IT INFRASTRUCTURE",title:"ITインフラサポート",lead:"つながる環境を、安全で快適に。",description:"ネットワーク構築からセキュリティまで、見えにくいIT環境の課題を整理します。",visual:"IT SUPPORT",points:sharedPoints("ITインフラ"),cta:{label:"サービスを相談する",href:"/contact"},services:[
     {id:"network",label:"NETWORK",title:"ネットワーク構築",lead:"止まりにくく、管理しやすい通信環境へ。",text:"利用人数や端末、拠点、業務内容を確認し、必要な速度と構成のネットワークを構築します。",points:["社内LANや拠点間の接続を、業務に合わせて設計","不具合時の切り分けから、増員・移転時の見直しまで対応"]},
@@ -51,15 +49,34 @@ const pages:Record<string,Demo4PageContent>={
     {id:"utm",label:"UTM / ANTIVIRUS",title:"UTM・ウイルス対策",lead:"外からの脅威を、入口でまとめて防ぐ。",text:"ファイアウォールやウイルス対策などの機能をひとつにまとめたUTMを導入し、社内ネットワークへの脅威に備えます。"},
     {id:"unauthorized-access",label:"ACCESS CONTROL",title:"不正アクセス対策",lead:"社外からの不正な侵入に備える。",text:"アクセス権限やネットワークの設定を見直し、社外からの不正なアクセスのリスクを減らします。"},
     {id:"device-data",label:"WI-FI / DEVICE / DATA",title:"Wi-Fi・端末・データ保護",lead:"毎日使う機器とデータを守る。",text:"Wi-Fiの暗号化や端末の管理、データのバックアップなど、日々の業務で使う機器と情報を守る仕組みを整えます。"},
-    {id:"alpha-web",label:"ALPHA WEB",title:"ホームページ制作「アルファWEB」",lead:"ホームページは、24時間動ける営業マン。",text:"貴社の経営戦略に合ったホームページの提案から制作、管理までを行います。スマートフォン対応のご相談も承ります。"},
   ],related:{eyebrow:"OFFICE SECURITY",title:"オフィスセキュリティ対策",text:"防犯カメラや入退室管理など、オフィスの物理的な対策はこちらでご紹介しています。",href:"/office-security"}},
-  "service/category/top_support":{eyebrow:"OFFICE SUPPORT",title:"幅広いオフィス支援",lead:"設備も保守も、ひとつの窓口で。",description:"照明や空調、電気代の見直しから導入後の保守まで、オフィスに必要な支援を横断してご提案します。",visual:"TOTAL SUPPORT",points:sharedPoints("オフィス全体の支援"),cta:{label:"サービスを相談する",href:"/contact"},services:[
+  "service/category/top_support":{eyebrow:"OFFICE SUPPORT",title:"オフィス支援",lead:"設備も保守も、ひとつの窓口で。",description:"アルファ光・アルファ電気・アルファWEB、LED照明や空調から導入後の保守まで、オフィスに必要な支援を横断してご提案します。",visual:"TOTAL SUPPORT",points:sharedPoints("オフィス全体の支援"),cta:{label:"サービスを相談する",href:"/contact"},services:[
+    {id:"alpha-hikari",label:"ALPHA HIKARI",title:"光回線「アルファ光」",lead:"今の回線はそのままに、通信費を見直す。",text:"NTT西日本の「フレッツ光」の提供を受け、アルファコミュニケーションズのオリジナル料金でご提供する光回線サービスです。",points:["現在ご利用中の回線はそのまま","光回線の安定した品質はそのままに、通信費のコストを削減"]},
+    {id:"alpha-web",label:"ALPHA WEB",title:"ホームページ制作「アルファWEB」",lead:"ホームページは、24時間動ける営業マン。",text:"貴社の経営戦略に合ったホームページの提案から制作、管理までを行います。スマートフォン対応のご相談も承ります。"},
     {id:"led",label:"LED LIGHTING",title:"LED照明",lead:"電気代とCO2を、同時に減らす。",text:"電気代のコスト削減とCO2排出の削減で、地球温暖化の防止に貢献します。"},
     {id:"air-conditioner",label:"AIR CONDITIONER",title:"エアコン",lead:"快適なオフィス環境は、生産性を向上させます。",text:"集中力の続く快適なオフィス空間は、快適な空調から生まれます。オフィスのご利用状況に合わせた最適な空調をご提案します。"},
     {id:"alpha-denki",label:"ALPHA DENKI",title:"電気代の見直し「アルファ電気」",lead:"新電力に切り替えて、毎月の電気代をおトクに。",text:"電気の安定した品質はそのままに、電気代のコストを削減します。",points:["安心の一律割引","解約手数料0円","電力の見える化ができます"]},
     {id:"after-sales",label:"AFTER SUPPORT",title:"アフターサービス・定期訪問",lead:"導入した後も、ずっと安心。",text:"機器の不調があった場合は、自社の工事担当者が迅速に対応します。定期訪問では、機器のメンテナンスや清掃、ご利用状況のヒアリングを行い、必要な通信インフラの整備をご提案します。",points:["自社の工事部門が保守を担当","NTTフィールドテクノとの連携で、万が一のときも迅速に対応","定期訪問で機器の清掃・メンテナンス"]},
   ]},
 };
+
+pages["service/category/business_support"].services?.push(
+  ...(pages["service/category/it_support"].services ?? []),
+  ...(pages["office-security"].services ?? []),
+);
+pages["service/category/business_support"].description = "ビジネスフォン・複合機・ネットワーク構築から情報セキュリティ・防犯対策まで、毎日の仕事の土台を整えます。";
+
+// 各サービスはカテゴリーと個別ページで同じ内容を使用する。
+for (const [category, content] of Object.entries(pages)) {
+  for (const item of content.services ?? []) {
+    item.href = `/service/detail/${item.id}`;
+    pages[`service/detail/${item.id}`] = {
+      eyebrow: item.label, title: item.title, lead: item.lead,
+      description: item.text, visual: item.label, services: [{...item, href: undefined}],
+      related: { eyebrow: content.eyebrow, title: `${content.title}に戻る`, text: "同じカテゴリーのサービスを見る", href: `/${category}` },
+    };
+  }
+}
 
 type Props={params:Promise<{slug:string[]}>};
 

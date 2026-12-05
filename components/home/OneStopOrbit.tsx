@@ -1,15 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 
-type Item = { key: string; title: string; sub?: string };
+type Item = { key: string; title: string };
 
 const items: Item[] = [
   { key: "phone", title: "ビジネスフォン" },
-  { key: "lan", title: "LAN環境設営", sub: "初期接続工事・配線・設定" },
-  { key: "maint", title: "メンテナンス", sub: "アフターフォロー・保守" },
-  { key: "security", title: "セキュリティ", sub: "UTM・防犯カメラ" },
+  { key: "lan", title: "LAN環境設営" },
+  { key: "maint", title: "メンテナンス" },
+  { key: "security", title: "セキュリティ" },
   { key: "mfp", title: "複合機・FAX" },
-  { key: "broad", title: "ブロードバンド", sub: "光インターネット・光IP電話" },
-  { key: "ai", title: "AI活用", sub: "業務効率化・活用支援" },
+  { key: "broad", title: "ブロードバンド" },
+  { key: "ai", title: "AI活用" },
 ];
 
 const icons: Record<string, ReactNode> = {
@@ -29,7 +29,7 @@ function Icon({ name }: { name: string }) {
 export function OneStopOrbit({ logoSrc }: { logoSrc: string }) {
   return <div className="acOrbit" aria-label="ワンストップで対応するサービス">
     <div className="acRing" aria-hidden="true"><i/><i/></div>
-    <div className="acRotor">{items.map((item,index)=><div key={item.key} className="acItem" style={{"--a":`${(360/items.length)*index}deg`} as CSSProperties}><div className="acFix"><div className="acUp"><div className="acCard"><span className="acIco"><Icon name={item.key}/></span><b>{item.title}</b>{item.sub&&<small>{item.sub}</small>}</div></div></div></div>)}</div>
+    <div className="acRotor">{items.map((item,index)=><div key={item.key} className="acItem" style={{"--a":`${(360/items.length)*index}deg`} as CSSProperties}><div className="acFix"><div className="acUp"><div className="acCard"><span className="acIco"><Icon name={item.key}/></span><b>{item.title}</b></div></div></div></div>)}</div>
     <div className="acCore"><div className="acNtt"><img alt="" src="/demo4/ntt-west-logo.jpg"/><span>NTT西日本</span></div><div className="acBand">{"特約店契約".split("").map((char,index)=><span key={index}>{char}</span>)}</div><div className="acAlpha"><img alt="" src={logoSrc}/><span>ALPHA<br/>Communications</span></div></div>
   </div>;
 }

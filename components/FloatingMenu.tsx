@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { serviceCategories } from "./service-navigation";
 
-const company = [["会社案内","/company"],["代表挨拶","/company/message"],["会社概要","/company"],["営業所案内","/company/offices"],["アルファの特徴","/company/features"],["NTT特約店について","/ntt-partner"],["アフターサービス","/service/category/top_support#after-sales"]];
-const business = [["ビジネスインフラ","/service/category/business_support"],["ITインフラ","/service/category/it_support"]];
-const itSupport = [["幅広いオフィス支援","/service/category/top_support"],["オフィスセキュリティ対策","/office-security"]];
-const wideServices = [["経営支援 AXCEL","/service/axcel"],["AIプロダクト","/service/ai-products"]];
+const company = [["会社案内","/company"],["代表挨拶","/company/message"],["会社概要","/company"],["営業所案内","/company/offices"],["アルファの特徴","/company/features"],["NTT特約店について","/ntt-partner"],["アフターサービス","/service/detail/after-sales"]];
+const business = [[serviceCategories[0].title, serviceCategories[0].href]];
+const itSupport = [[serviceCategories[1].title, serviceCategories[1].href]];
+const wideServices = [[serviceCategories[2].title, serviceCategories[2].href]];
 const companyCards = [
   ["01","会社案内","会社概要・事業内容","/company"],
   ["02","代表挨拶","お客様と地域への想い","/company/message"],
@@ -14,14 +16,7 @@ const companyCards = [
   ["04","アルファの特徴","選ばれる理由と対応力","/company/features"],
   ["05","NTT特約店について","NTT西日本とのパートナーシップ","/ntt-partner"],
 ];
-const serviceCards = [
-  ["01","ビジネスインフラ","電話・複合機・光回線","/service/category/business_support"],
-  ["02","ITインフラ","ネットワーク・UTM・データ保護","/service/category/it_support"],
-  ["03","幅広いオフィス支援","設備・保守・アフターサポート","/service/category/top_support"],
-  ["04","経営支援 AXCEL","売上・人材・社内制度のご相談","/service/axcel"],
-  ["05","AIプロダクト","業務効率化・AI活用","/service/ai-products"],
-  ["06","オフィスセキュリティ","防犯カメラ・入退室管理","/office-security"],
-];
+const serviceCards = serviceCategories.map(({title, href, description}, index) => [String(index + 1).padStart(2, "0"), title, description, href]);
 
 function LinkList({ items, close, lead = false }: { items: string[][]; close: () => void; lead?: boolean }) {
   return <>{items.map(([label, href], index) => <a className={lead && index === 0 ? "groupLead" : ""} href={href} onClick={close} key={label}>{lead && index > 0 ? "— " : ""}{label}</a>)}</>;
@@ -48,7 +43,7 @@ export function FloatingMenu({demo4=false}:{demo4?:boolean}={}) {
       <div className="referenceMegaContent">
         <div className="referenceLeft">
           <section className="referenceGroup"><h2>COMPANY</h2>{demo4?<div className="demo4CompanyMenuCards">{companyCards.map(([no,title,text,href])=><a href={href} onClick={close} key={href}><small>{no}</small><span><strong>{title}</strong><em>{text}</em></span><b aria-hidden="true">→</b></a>)}</div>:<LinkList items={companyItems} close={close} lead/>}</section>
-          {demo4&&<section className="demo4AttemptMenu"><h2>ATTEMPT</h2><a className="demo4AttemptParent" href="/social-initiatives" onClick={close}>社会へのとりくみ <span>→</span></a><a href="/regional-initiatives" onClick={close}>地域へのとりくみ <span>→</span></a></section>}
+          {demo4&&<section className="demo4AttemptMenu"><h2>ATTEMPT</h2><Link className="demo4AttemptParent" href="/social-initiatives" onClick={close}>社会へのとりくみ <span>→</span></Link><Link href="/regional-initiatives" onClick={close}>地域へのとりくみ <span>→</span></Link></section>}
         </div>
         <div className="referenceCenter">
           <section className="referenceGroup serviceMegaGroup"><h2>SERVICE</h2><a className="serviceTopLink" href={demoPath("/service")} onClick={close}>サービス案内</a>{demo4?<div className="demo4ServiceMenuCards">{serviceCards.map(([no,title,text,href])=><a href={href} onClick={close} key={href}><small>{no}</small><strong>{title}</strong><p>{text}</p><span aria-hidden="true">→</span></a>)}</div>:<div className="referenceServiceColumns"><div><LinkList items={businessItems} close={close} lead/></div><div><LinkList items={itSupportItems} close={close} lead/></div><div><LinkList items={wideServiceItems} close={close} lead/></div></div>}</section>

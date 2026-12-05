@@ -1,0 +1,155 @@
+.page{font-family:"Noto Sans JP",sans-serif;color:#222222}
+.page :global(main>section:not(.top4Contact) h2){font-size:clamp(28px,3.1vw,42px)!important;font-weight:700!important;line-height:1.5!important;letter-spacing:-.035em}
+.page :global(main>section p:not(.service4SectionLabel)){font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+.page :global(main>section [style*="font-size: 14px"]),.page :global(main>section [style*="font-size: 13px"]){font-size:14px!important;font-weight:400!important;line-height:2!important;letter-spacing:0}
+.page :global(.service4SectionLabel),.page :global(main>section [style*="letter-spacing: 0.2em"]){margin:0 0 16px;color:#0E5FA3!important;font-family:Arial,sans-serif!important;font-size:12px!important;font-weight:500!important;line-height:1.8!important;letter-spacing:.14em!important}
+.page :global(main>section [style*="font-size: 24px"]),.page :global(main>section [style*="font-size: 22px"]){font-size:18px!important;font-weight:500!important;line-height:1.8!important;letter-spacing:0}
+.page :global(.top4ServicePanel01){background:#DDF2FD!important}
+.page :global(.top4ServicePanel02){background:#F1FAFE!important}
+.page :global(.top4ServicePanel03){background:#FFFFFF!important}
+
+/* タブレットはサイドバーを除いた実幅に合わせて段組みを切り替える。 */
+@media(max-width:1100px){
+.page :global(#axcel>div[style*="grid-template-columns"]){grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+.page :global(#axcel>div>span[style*="height: 400px"]){height:280px!important}
+.page :global(.top4ServicePanel){gap:24px;padding:28px}
+}
+@media(max-width:800px){
+.page :global(.serviceHeroCopy){max-width:none}
+.page :global(.top4ServicePanel){position:relative;top:auto;grid-template-columns:1fr;padding:28px;gap:24px}
+.page :global(.top4ServiceArt){width:60%;max-width:220px;justify-self:end}
+.page :global(main>section:not(.top4Contact) h2){font-size:28px!important}
+.page :global(main>section [style*="font-size: 72px"]){font-size:44px!important}
+.page :global(.top4ServiceMeta){gap:12px}
+.page :global(.top4ServiceMeta small){font-size:9px;letter-spacing:.08em}
+}
+@media(max-width:600px){
+.page :global(.top4Layout main>section){padding-bottom:48px!important}
+.page :global(main>section div[style*="border-radius: 36px"]){padding:24px!important}
+.page :global(.top4FooterNav){grid-template-columns:1fr 1fr}
+}
+
+
+/* CTA外側の間隔はmargin、内側はpaddingで分離する。 */
+.page :global(#contact.top4Contact){margin:56px clamp(24px,4vw,64px);padding:48px!important}
+.page :global(#contact.top4Contact h2){font-size:clamp(22px,2vw,28px)!important;font-weight:700!important;line-height:1.65!important;letter-spacing:-.02em}
+@media(max-width:1100px){
+.page :global(#contact.top4Contact){grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:800px){
+.page :global(#contact.top4Contact){margin:40px 24px;padding:32px 24px!important}
+.page :global(#contact.top4Contact h2){font-size:24px!important}
+}
+@media(max-width:700px){.page :global(.top4Footer){padding:32px 24px 20px!important}}
+
+.page :global(.service4CategoryHeader){display:block;margin-bottom:36px}
+.page :global(.service4CategoryMeta){display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.page :global(.service4CategoryMeta>span){display:grid;flex-shrink:0;width:48px;height:48px;border-radius:50%;background:#3DB8F5;color:#FFFFFF;font-family:Arial,sans-serif;font-size:20px;font-weight:400;line-height:1;place-items:center}
+.page.page :global(.service4CategoryMeta>p){margin:0;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.8;letter-spacing:.14em}
+.page :global(.service4CategoryHeader h2>span){color:#0E5FA3}
+.page :global(.service4ItemLabel){color:#0E5FA3;font-family:Arial,"Noto Sans JP",sans-serif;font-size:11px;font-weight:500;line-height:1.8;letter-spacing:.08em}
+@media(max-width:800px){.page :global(.service4CategoryMeta){gap:12px;margin-bottom:18px}.page :global(.service4CategoryMeta>span){width:40px;height:40px;font-size:18px}.page.page :global(.service4CategoryMeta>p){font-size:10px;letter-spacing:.1em}}
+
+/* 詳細カードもトップと同じ文字の階層・水色の面でまとめる。 */
+.page :global(.service4DetailGrid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px;padding:32px;border-radius:28px;background:#FFFFFF;align-items:stretch}
+.page :global(.service4DetailCard){display:flex;flex-direction:column;min-width:0;padding:0; background:transparent}
+.page :global(.service4DetailArt){display:block!important;flex-shrink:0;aspect-ratio:1;width:160px;max-width:100%;align-self:center;margin-bottom:24px;border-radius:50%;background:#DDF2FD}
+.page :global(.service4DetailCard .service4ItemLabel){margin-bottom:10px;font-size:10px;letter-spacing:.1em}
+.page :global(.service4DetailCard h3){margin:0 0 12px;color:#222222;font-size:18px;font-weight:500;line-height:1.8;letter-spacing:0;overflow-wrap:anywhere}
+.page.page :global(.service4DetailDescription){margin:0 0 24px;color:#222222;font-size:14px;font-weight:400;line-height:2}
+.page :global(.service4DetailLinks){display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:8px}
+.page :global(.service4DetailLinks a){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:7px 14px 7px 8px;border:0;border-radius:999px;background:#3DB8F5;color:#FFFFFF;font-size:13px;font-weight:500;line-height:1.8;text-decoration:none;transition:background .2s}
+.page :global(.service4DetailLinks a:hover){background:#0E5FA3;color:#FFFFFF}
+.page :global(.service4DetailLinks a i){display:block;flex-shrink:0;margin-left:auto;color:#FFFFFF;font-size:18px;font-style:normal;font-weight:400;line-height:1}
+.page :global(.service4DetailLinks a:focus-visible){outline:2px solid #0E5FA3;outline-offset:3px}
+.page :global(.service4DetailAudience){display:block;margin-top:auto;padding-top:18px;border-top:1px solid #DDF2FD;font-size:14px;font-weight:400;line-height:2}
+.page :global(.service4DetailAudience b){display:block;margin-bottom:6px;color:#0E5FA3;font-size:12px;font-weight:500}
+@media(max-width:1100px){.page :global(.service4DetailGrid){grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(max-width:700px){.page :global(.service4DetailGrid){grid-template-columns:minmax(0,1fr);gap:28px;padding:24px}.page :global(.service4DetailCard){padding:0 0 28px;border-bottom:1px solid #DDF2FD}.page :global(.service4DetailCard:last-child){padding-bottom:0;border-bottom:0}.page :global(.service4DetailArt){aspect-ratio:1}}
+
+.page :global(.service4ProductIcon){display:grid!important;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#FFFFFF;color:#0E5FA3}
+.page :global(.service4ProductIcon svg){display:block;width:18px;height:18px}
+.page :global(.service4DetailLinks a>span:not(.service4ProductIcon)){flex:1;min-width:0}
+
+.page :global(.service4DetailArt){display:flex!important;align-items:center;justify-content:center;gap:0}
+.page :global(.service4CardIcon){display:block;flex-shrink:0;width:44%;max-width:88px;height:auto;color:#0E5FA3;transform:none}
+.page :global(.service4CardIcon:only-child){width:62%;max-width:100px}
+
+.page.page :global(#infra),.page.page :global(#office),.page.page :global(#ai){padding-top:56px!important;padding-bottom:56px!important}
+.page :global(.service4CategoryHeader){margin-bottom:28px}
+@media(min-width:701px) and (max-width:1100px){.page :global(.service4DetailGrid){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:24px}.page :global(.service4DetailArt){width:136px}.page :global(.service4DetailLinks a){gap:8px;padding-right:10px}.page :global(.service4ProductIcon){width:26px;height:26px}.page :global(.service4DetailLinks a){font-size:12px}}
+@media(max-width:900px) and (min-width:701px){.page :global(.service4DetailGrid){grid-template-columns:1fr}.page :global(.service4DetailCard){display:grid;grid-template-columns:136px minmax(0,1fr);column-gap:24px;padding-bottom:24px;border-bottom:1px solid #DDF2FD}.page :global(.service4DetailCard:last-child){padding-bottom:0;border:0}.page :global(.service4DetailArt){grid-column:1;grid-row:1 / span 4;margin:0;align-self:start}.page :global(.service4DetailCard>.service4ItemLabel),.page :global(.service4DetailCard>h3),.page :global(.service4DetailDescription),.page :global(.service4DetailLinks),.page :global(.service4DetailAudience){grid-column:2}.page :global(.service4DetailLinks){margin-top:0}}
+@media(max-width:700px){.page.page :global(#infra),.page.page :global(#office),.page.page :global(#ai){padding-top:32px!important;padding-bottom:32px!important}}
+
+/* AI商品は5枠を想定し、PC・タブレットでは2列にする。 */
+.page :global(#ai .service4DetailGrid){grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.page :global(#ai .service4DetailCard){display:flex;flex-direction:column;padding:0 0 24px;border:0}
+.page :global(#ai .service4DetailArt){grid-column:auto;grid-row:auto;align-self:center;margin:0 0 24px}
+.page :global(#ai .service4DetailAudience){margin-top:12px}
+@media(max-width:700px){
+.page :global(#ai .service4DetailGrid){grid-template-columns:minmax(0,1fr);gap:28px}
+.page :global(#ai .service4DetailCard){border-bottom:1px solid #DDF2FD;padding-bottom:28px}
+.page :global(#ai .service4DetailCard:last-child){border-bottom:0;padding-bottom:0}
+}
+
+.page :global(#axcel.service4Axcel){padding-top:48px!important;padding-bottom:32px!important;background:#FFFFFF}
+.page :global(.service4AxcelPanel){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,1fr);align-items:center;gap:40px;padding:40px;border-radius:28px;background:#F1FAFE}
+.page :global(.service4AxcelCopy){min-width:0}
+.page :global(.service4AxcelCopy h2){margin:0 0 20px}
+.page :global(.service4AxcelCopy h2 span){color:#0E5FA3}
+.page.page :global(.service4AxcelDescription){margin:0 0 24px;font-size:14px;font-weight:400;line-height:2}
+.page :global(.service4AxcelBenefits){display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.page :global(.service4AxcelBenefits li){padding:6px 16px;border-radius:999px;background:#DDF2FD;color:#0E5FA3;font-size:13px;font-weight:500}
+.page :global(.service4AxcelVisual){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:1;width:100%;max-width:260px;justify-self:center;border-radius:50%;background:#DDF2FD;color:#0E5FA3}
+.page :global(.service4AxcelVisual>span){font-family:Arial,sans-serif;font-size:28px;font-weight:500;letter-spacing:.1em}
+.page :global(.service4AxcelVisual svg){display:block;width:44%;height:auto}
+@media(max-width:900px){.page :global(.service4AxcelPanel){grid-template-columns:minmax(0,1fr) 180px;padding:28px;gap:24px}}
+@media(max-width:600px){.page :global(#axcel.service4Axcel){padding-top:32px!important;padding-bottom:16px!important}.page :global(.service4AxcelPanel){display:flex;flex-direction:column;align-items:stretch;padding:24px;gap:24px}.page :global(.service4AxcelVisual){width:160px;align-self:center;order:-1}.page :global(.service4AxcelVisual>span){font-size:22px}.page :global(.service4AxcelDescription br){display:none}.page :global(.service4AxcelBenefits){gap:8px}.page :global(.service4AxcelBenefits li){padding:6px 12px;font-size:12px}}
+
+.page :global(.service4AxcelVisual){aspect-ratio:auto;max-width:360px;border-radius:0;background:transparent;gap:0}
+.page :global(.service4AxcelVisual img){display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:600px){.page :global(.service4AxcelVisual){width:100%;max-width:280px}}
+
+.page :global(.service4AxcelVisual.service4AxcelPlaceholder){width:100%;aspect-ratio:1.5;max-width:360px;border-radius:24px;background:#DDF2FD}
+@media(max-width:600px){.page :global(.service4AxcelVisual.service4AxcelPlaceholder){max-width:280px}}
+
+.page :global(.service4ItemHeading){display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.page :global(.service4ItemHeading h3){margin:0}
+.page :global(.service4ItemHeading>a){display:inline-flex;align-items:center;gap:8px;color:#0E5FA3;font-size:12px;font-weight:500;white-space:nowrap;text-decoration:none}
+.page :global(.service4ItemHeading>a:hover){text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px) and (min-width:701px){.page :global(.service4DetailCard>.service4ItemHeading){grid-column:2}}
+.page :global(.service4AxcelCopy>a){max-width:260px}
+
+.page :global(.service4SecurityBanner){display:flex;align-items:center;gap:24px;margin-top:36px;padding:28px 32px;border-radius:24px;background:#F1FAFE}
+.page :global(.service4SecurityBadge){display:grid;place-items:center;flex:0 0 80px;width:80px;height:80px;border-radius:50%;background:#DDF2FD;color:#0E5FA3}
+.page :global(.service4SecurityBadge svg){display:block;width:50px;height:50px}
+.page :global(.service4SecurityBannerCopy){flex:1;min-width:0}
+.page.page :global(.service4SecurityBannerCopy .service4SectionLabel){margin:0 0 8px;font-size:11px;letter-spacing:.14em}
+.page :global(.service4SecurityBanner h3){margin:0 0 8px;color:#0E5FA3;font-size:22px;font-weight:500;line-height:1.6}
+.page.page :global(.service4SecurityBannerCopy>p:last-child){margin:0;font-size:14px;font-weight:400;line-height:1.8}
+.page :global(.service4SecurityBannerAction){flex:0 0 200px}
+@media(max-width:1100px){.page :global(.service4SecurityBanner){flex-wrap:wrap}.page :global(.service4SecurityBannerAction){flex-basis:220px;margin-left:104px}}
+@media(max-width:600px){.page :global(.service4SecurityBanner){gap:16px;padding:24px;margin-top:28px}.page :global(.service4SecurityBadge){width:56px;height:56px;flex-basis:56px}.page :global(.service4SecurityBadge svg){width:36px;height:36px}.page :global(.service4SecurityBannerCopy){flex-basis:calc(100% - 72px)}.page :global(.service4SecurityBanner h3){font-size:18px}.page :global(.service4SecurityBannerAction){margin-left:0;flex-basis:100%}}
+
+/* 商品ロゴ・特徴・悩みを一組として見せるAI商品一覧。 */
+.page :global(#ai .service4AiGrid){gap:40px 48px;padding-top:8px}
+.page :global(.service4AiProduct){display:flex;flex-direction:column;min-width:0;padding:24px 0 0;border-top:1px solid #DDF2FD}
+.page :global(.service4AiBrand){display:flex;align-items:center;justify-content:center;height:220px;margin-bottom:14px;background:#FFFFFF}
+.page :global(.service4AiLogo){display:block;width:220px;max-width:100%;height:220px;max-height:100%;object-fit:contain}
+.page :global(.service4AiLogo1){width:160px;height:160px}
+.page :global(.service4AiLogo2){width:240px;height:240px}
+.page :global(.service4AiLogo3){width:250px;height:250px}
+.page :global(.service4AiDevelopmentIcon){display:block;width:136px;height:136px;color:#0E5FA3}
+.page :global(.service4AiMeta){display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px;color:#0E5FA3;font-size:12px;font-weight:500;line-height:1.8}
+.page :global(.service4AiMeta>span:first-child){font-family:Arial,sans-serif;font-size:11px;letter-spacing:.1em}
+.page :global(.service4AiProduct h3){margin:0 0 12px;color:#222222;font-family:Arial,"Noto Sans JP",sans-serif;font-size:28px;font-weight:500;line-height:1.5}
+.page.page :global(.service4AiCatch){margin:0 0 12px;color:#0E5FA3;font-size:18px;font-weight:500;line-height:1.8}
+.page.page :global(.service4AiDescription){margin:0 0 24px;font-size:14px;font-weight:400;line-height:2}
+.page :global(.service4AiConcern){margin-top:auto;padding:18px 20px;border-radius:16px;background:#F1FAFE}
+.page :global(.service4AiConcern>span){display:block;margin-bottom:8px;color:#0E5FA3;font-size:12px;font-weight:500;line-height:1.8}
+.page.page :global(.service4AiConcern p){margin:0;color:#222222;font-size:14px;font-weight:400;line-height:2}
+@media(max-width:700px){.page :global(#ai .service4AiGrid){padding:0;gap:32px}.page :global(.service4AiBrand){height:200px;margin-bottom:12px}.page :global(.service4AiProduct h3){font-size:26px}.page.page :global(.service4AiCatch){font-size:18px}.page :global(.service4AiConcern){padding:16px}}
+
+.page :global(.service4AiMeta>span:first-child){font-family:"Noto Sans JP",sans-serif;font-size:11px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:#DDF2FD}
+.page :global(.service4AiMeta>span+span){padding-left:12px;border-left:1px solid #3DB8F5}
+.page :global(.service4AiAction){margin-top:auto;padding-top:4px;max-width:260px;width:100%}

@@ -1,16 +1,16 @@
 import Link from "next/link";
+import { InstagramInterviews } from "@/components/RecruitSections";
 import { FloatingMenu } from "@/components/FloatingMenu";
 import { OfficeAdvisor } from "@/components/OfficeAdvisor";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteEnding } from "@/components/site/SiteEnding";
 
 const recruitItems=[
-  {no:"01",slug:"new-graduate",title:"新卒の方へ",text:"充実した研修とサポート体制で、社会人としての第一歩を応援します。",image:"新卒採用イメージ"},
-  {no:"02",slug:"mid-career",title:"中途の方へ",text:"これまでの経験を活かし、さらなるステージでご活躍いただけます。",image:"中途採用イメージ"},
-  {no:"03",slug:"training",title:"研修・教育体制",text:"一人ひとりの成長を支える、多彩な研修プログラムをご用意しています。",image:"研修・教育体制イメージ"},
-  {no:"04",slug:"evaluation",title:"人事評価制度",text:"頑張りや成果を正当に評価し、成長やキャリアにつなげていきます。",image:"人事評価制度イメージ"},
-  {no:"05",slug:"day",title:"社員の一日",text:"先輩社員の1日のスケジュールや、仕事の流れをご紹介します。",image:"社員の一日イメージ"},
-  {no:"06",slug:"requirements",title:"募集要項",text:"募集職種や応募条件、選考フローなどの詳細はこちらをご確認ください。",image:"募集要項イメージ"},
+  {no:"01",slug:"requirements",title:"募集要項",text:"営業スタッフ・技術スタッフの仕事内容と募集条件をご案内します。",image:"募集要項イメージ"},
+  {no:"02",slug:"benefits",title:"福利厚生",text:"休日・休暇、社会保険、各種手当など、働く毎日を支える制度をご紹介します。",image:"福利厚生イメージ"},
+  {no:"03",slug:"day",title:"社員の1日",text:"先輩社員の1日のスケジュールや、仕事の流れをご紹介します。",image:"社員の1日イメージ"},
+  {no:"04",slug:"training",title:"研修・人事評価制度",text:"段階的な研修と、成長・成果につながる人事評価制度をご紹介します。",image:"研修・人事評価制度イメージ"},
+  {no:"05",slug:"flow",title:"応募から採用までの流れ",text:"応募から面接、採用までのステップをご案内します。",image:"応募から採用までの流れイメージ"},
 ];
 
 function Arrow(){return <span aria-hidden="true">→</span>}
@@ -43,6 +43,8 @@ export function RecruitPage(){return <main className="recruitEditorialPage" id="
       </div>
     </article>)}
   </section>
+
+  <InstagramInterviews/>
 
   <section className="recruitEditorialEntry" id="entry" style={{background:"linear-gradient(110deg,#1786dd,#0759b5)"}}>
     <p>JOIN OUR TEAM</p><h2>私たちと一緒に、未来に挑戦しませんか？</h2>

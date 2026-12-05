@@ -1671,3 +1671,29 @@ body:has(main[class*="mein1-module"]){
   overflow-x:clip;
   overscroll-behavior-x:none;
 }
+
+
+.recruitFlow,.recruitInstagram,.recruitBenefits{padding:90px max(6vw,24px);color:#073b78;background:#f5f9fd}
+.recruitInstagram{background:#fff}
+.recruitFlow>header,.recruitInstagram>header,.recruitBenefits>p{max-width:1180px;margin:0 auto 36px}
+.recruitFlow header>p,.recruitInstagram header>p{color:#4e83b6;font-size:11px;font-weight:800;letter-spacing:.16em}
+.recruitFlow h2,.recruitInstagram h2{font-size:clamp(28px,3.4vw,46px);line-height:1.5}
+.recruitFlow header>span,.recruitInstagram header>span{color:#536b80;font-size:14px;line-height:2}
+.recruitFlow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1180px;margin:40px auto;padding:0;gap:16px;list-style:none}
+.recruitFlow li{padding:30px 24px;border-top:3px solid #147bd7;background:#fff}
+.recruitFlow li small{font-size:11px;color:#147bd7;font-weight:800}
+.recruitFlow h3{font-size:20px;line-height:1.6}
+.recruitFlow li p,.recruitBenefits article p{font-size:14px;line-height:2;color:#536b80}
+.recruitFlow>a{display:flex;justify-content:space-between;max-width:340px;margin:32px auto 0;padding:18px 24px;background:#075ebc;color:#fff;border-radius:40px;font-size:14px;font-weight:700}
+.recruitInstagram>div,.recruitBenefits>div{display:grid;max-width:1180px;margin:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.recruitInstagram iframe{display:block;width:100%;max-width:540px;height:680px;margin:auto;border:1px solid #d7e4ed;border-radius:8px;background:#fff}
+.recruitInstagram article>a{display:block;padding:16px;font-size:13px;text-align:center;color:#075ebc;text-decoration:underline}
+.recruitPublicationNote{max-width:1180px;margin:0 auto 36px;padding:20px 24px;border-left:3px solid #147bd7;background:#eaf4fd;color:#435f75;font-size:14px;line-height:1.9}
+.recruitBenefits article{padding:32px;background:#fff;border-top:3px solid #147bd7}
+.recruitBenefits article h2{font-size:24px}
+@media(max-width:800px){.recruitFlow ol{grid-template-columns:1fr 1fr}.recruitInstagram>div{grid-template-columns:1fr}.recruitInstagram iframe{height:620px}}
+@media(max-width:550px){.recruitFlow,.recruitInstagram,.recruitBenefits{padding:64px 21px}.recruitFlow ol,.recruitBenefits>div{grid-template-columns:1fr}}
+.recruitInstagramPlaceholder{display:flex;min-height:0;aspect-ratio:4/5;max-width:540px;width:100%;margin:auto;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid #dbe3eb;border-radius:8px;background:#f2f5f8;color:#9aa8b7}
+.recruitInstagramPlaceholder>span{font-size:13px;font-weight:500;letter-spacing:.06em}
+
+.recruitSectionNumber{display:block;margin-bottom:16px;color:#9dbfdf;font-size:clamp(48px,6vw,76px);font-weight:800;line-height:1}

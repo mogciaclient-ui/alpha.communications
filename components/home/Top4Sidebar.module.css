@@ -1,0 +1,675 @@
+.shell{width:100%;margin:0 auto;color:#222}
+.shell :global(.top4Layout){position:relative;grid-template-columns:216px minmax(0,1fr)!important;align-items:stretch}
+.shell :global(.top4Side){position:relative;z-index:40;min-width:0;background:#fff;border-right:1px solid #DDF2FD}
+.shell :global([data-top4-navigation]){position:sticky;top:0;height:100svh}
+.shell :global(.top4NavInner){display:flex;height:100%;flex-direction:column;background:#fff}
+.shell :global(.top4NavBrand){padding:26px 18px 24px;border-bottom:1px solid #DDF2FD}
+.shell :global(.top4NavBrand>a){display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.shell :global(.top4NavBrand img){width:50px;height:43px;object-fit:contain}
+.shell :global(.top4NavBrand span){font-size:10px;font-weight:700;line-height:1.6;letter-spacing:.01em}
+.shell :global(.top4NavBrand small){display:block;color:#0E5FA3;font-size:12px;font-weight:700}
+.shell :global(.top4NavPanel){display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;padding:18px 18px 22px}
+.shell :global(.top4SiteLinks){display:flex;flex-direction:column}
+.shell :global(.top4SiteLinks>a),.shell :global(.top4NavGroup summary){display:flex;min-height:42px;align-items:center;justify-content:space-between;color:#222;font-size:12px;font-weight:700;line-height:1.6}
+.shell :global(.top4NavGroup summary){cursor:pointer;list-style:none}
+.shell :global(summary::-webkit-details-marker){display:none}
+.shell :global(.top4NavGroup summary span){color:#0E5FA3;font-size:17px;font-weight:400}
+.shell :global(.top4NavGroup[open] summary span){transform:rotate(45deg)}
+.shell :global(.top4NavGroup>div){display:flex;flex-direction:column;padding:4px 0 10px 12px;border-left:2px solid #DDF2FD}
+.shell :global(.top4NavGroup a){padding:8px 0;color:#0E5FA3;font-size:11px;line-height:1.7}
+.shell :global(.top4SiteLinks a:hover){color:#0E5FA3}
+.shell :global(.top4NavBottom){display:flex;margin-top:auto;padding-top:30px;flex-direction:column;gap:14px}
+.shell :global(.top4MenuToggle){display:none}
+.shell :global([data-main-hero]){position:relative;width:100%}
+.shell :global(.top4Layout>main>section){margin-right:0}
+.shell :global([data-main-hero] .heroEnglish em){color:#0E5FA3}
+.shell :global(a:focus-visible),.shell :global(summary:focus-visible),.shell :global(button:focus-visible){outline:2px solid #3DB8F5;outline-offset:3px}
+@media(min-width:1500px){.shell :global(.top4Layout){grid-template-columns:232px minmax(0,1fr)!important}.shell :global(.top4NavBrand),.shell :global(.top4NavPanel){padding-inline:24px}}
+@media(max-height:760px) and (min-width:801px){.shell :global(.top4NavBrand){padding-top:16px;padding-bottom:16px}.shell :global(.top4NavBrand>a){flex-direction:row;align-items:center;gap:8px}.shell :global(.top4NavBrand span){font-size:9px}.shell :global(.top4NavBrand small){font-size:10px}.shell :global(.top4NavBrand img){width:38px;height:34px}.shell :global(.top4NavBottom){padding-top:18px}}
+@media(max-width:800px){
+.shell :global(.top4Layout){grid-template-columns:minmax(0,1fr)!important}
+.shell :global(.top4Side){position:fixed;top:0;left:0;right:0;z-index:60;border-right:0;border-bottom:1px solid #DDF2FD}
+.shell :global([data-top4-navigation]){position:static;height:auto}
+.shell :global(.top4NavBrand){display:flex;height:68px;padding:10px 18px;align-items:center;justify-content:space-between;border:0}
+.shell :global(.top4NavBrand>a){flex-direction:row;align-items:center;gap:10px}
+.shell :global(.top4NavBrand img){width:42px;height:36px}
+.shell :global(.top4NavBrand span){font-size:9px}.shell :global(.top4NavBrand small){font-size:11px}
+.shell :global(.top4MenuToggle){display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:0;background:none;color:#0E5FA3;cursor:pointer}
+.shell :global(.top4MenuToggle i){width:22px;height:7px;border-block:1px solid currentColor}
+.shell :global(.top4MenuToggle span){font-size:8px;letter-spacing:.1em}
+.shell :global(.top4NavPanel){display:none;position:fixed;top:68px;right:0;bottom:0;left:0;padding:24px max(24px,7vw);overflow-y:auto;background:#fff}
+.shell :global(.top4NavPanel.isOpen){display:flex}
+.shell :global(.top4SiteLinks>a),.shell :global(.top4NavGroup summary){min-height:48px;font-size:14px}
+.shell :global(.top4NavGroup a){font-size:13px}
+.shell :global(.top4NavBottom){max-width:340px;width:100%}
+.shell :global(.top4Layout>main){padding-top:68px}
+}
+
+/* 細い縦のレールに戻し、名前付きのボタンからメニューを開く。 */
+.shell :global(.top4Layout){grid-template-columns:104px minmax(0,1fr)!important}
+.shell :global(.top4NavBrand){display:flex;flex-shrink:0;padding:22px 10px 18px;flex-direction:column;align-items:center;gap:20px}
+.shell :global(.top4NavBrand>a){gap:0;justify-content:center}
+.shell :global(.top4NavBrand>a>span){display:none}
+.shell :global(.top4NavBrand img){width:50px;height:43px}
+.shell :global(.top4MenuToggle){display:flex;min-height:42px;width:84px;align-items:center;justify-content:center;gap:8px;border:1px solid #DDF2FD;border-radius:22px;background:#F1FAFE;color:#0E5FA3;cursor:pointer}
+.shell :global(.top4MenuToggle i){width:16px;height:6px;border-block:1px solid currentColor}
+.shell :global(.top4MenuToggle span){font-size:11px;font-weight:700}
+.shell :global(.top4RailIdentity){display:flex;flex:1;min-height:0;padding:22px 8px;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#0E5FA3}
+.shell :global(.top4RailIdentity small){font-size:9px;line-height:1.7;text-align:center}
+.shell :global(.top4RailIdentity p){margin:0;writing-mode:vertical-rl;white-space:nowrap;font-size:21px;font-weight:700;letter-spacing:.14em;line-height:1.4}
+.shell :global(.top4RailContact){display:flex;min-height:70px;flex-shrink:0;align-items:center;justify-content:center;gap:4px;border-top:1px solid #DDF2FD;color:#0E5FA3;font-size:10px;font-weight:700}
+.shell :global(.top4NavPanel){display:none;position:fixed;z-index:45;top:0;bottom:0;left:104px;width:min(320px,calc(100vw - 104px));padding:32px 26px;background:#fff;border-right:1px solid #DDF2FD;box-shadow:16px 0 35px #0E5FA312}
+.shell :global(.top4NavPanel.isOpen){display:flex}
+.shell :global([data-main-hero] .scroll){display:none}
+.shell :global([data-main-hero] .hero){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(20px,2.5vw,40px);padding-inline:clamp(24px,3.5vw,56px)}
+@media(max-height:760px) and (min-width:801px){.shell :global(.top4NavBrand){padding:14px 10px;gap:12px}.shell :global(.top4RailIdentity){padding-block:14px;gap:12px}.shell :global(.top4RailIdentity p){font-size:18px}.shell :global(.top4RailContact){min-height:54px}}
+@media(max-width:800px){
+.shell :global(.top4Layout){grid-template-columns:minmax(0,1fr)!important}
+.shell :global(.top4NavBrand){height:68px;flex-direction:row;padding:10px 18px;gap:10px}
+.shell :global(.top4NavBrand>a){gap:10px}.shell :global(.top4NavBrand>a>span){display:block}
+.shell :global(.top4NavBrand img){width:42px;height:36px}
+.shell :global(.top4MenuToggle){width:80px;flex-direction:row;gap:8px}
+.shell :global(.top4MenuToggle span){font-size:10px;letter-spacing:0}
+.shell :global(.top4RailIdentity),.shell :global(.top4RailContact){display:none}
+.shell :global(.top4NavPanel){top:68px;left:0;width:100%;padding:24px max(24px,7vw);border-right:0}
+}
+
+/* 囲みを使わず、線と小さなラベルでメニューの入口を示す。 */
+.shell :global(.top4MenuToggle){width:64px;min-height:48px;flex-direction:column;gap:8px;border:0;border-radius:0;background:transparent;color:#0E5FA3}
+.shell :global(.top4MenuToggle span){font-size:9px;font-weight:500;letter-spacing:.16em;line-height:1}
+.shell :global(.top4MenuToggle i){position:relative;width:24px;height:12px;border:0}
+.shell :global(.top4MenuToggle i::before),.shell :global(.top4MenuToggle i::after){position:absolute;left:0;width:100%;height:1px;background:currentColor;content:"";transition:transform .2s ease,top .2s ease}
+.shell :global(.top4MenuToggle i::before){top:3px}
+.shell :global(.top4MenuToggle i::after){top:9px}
+.shell :global(.top4MenuToggle[aria-expanded="true"] i::before){top:6px;transform:rotate(45deg)}
+.shell :global(.top4MenuToggle[aria-expanded="true"] i::after){top:6px;transform:rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4MenuToggle i::before),.shell :global(.top4MenuToggle i::after){transition:none}}
+
+/* MENUをお問い合わせの上へ。スマホは上部の操作位置を維持する。 */
+.shell :global(.top4NavInner){position:relative}
+.shell :global(.top4MenuToggle){flex-shrink:0;align-self:center;margin:0 0 16px}
+@media(max-width:800px){.shell :global(.top4MenuToggle){position:absolute;top:10px;right:14px;margin:0}}
+
+
+.shell :global(.top4MobileContact){display:none}
+@media(max-width:800px){.shell :global(.top4MobileContact){display:block;padding:12px 0;color:#0E5FA3;font-size:13px;font-weight:700}}
+
+/* 下部の操作を同じ寸法・線幅・文字組みでそろえる。 */
+.shell :global(.top4RailActions){display:flex;flex-shrink:0;width:100%;padding:8px 12px 12px;flex-direction:column;border-top:1px solid #DDF2FD}
+.shell :global(.top4RailActions .top4MenuToggle),.shell :global(.top4RailActions .top4RailContact){display:flex;width:100%;height:66px;min-height:66px;margin:0;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:0;border-radius:0;background:transparent;color:#0E5FA3;transition:background .2s ease}
+.shell :global(.top4RailActions .top4MenuToggle:hover),.shell :global(.top4RailActions .top4RailContact:hover){background:#F1FAFE}
+.shell :global(.top4RailActions .top4RailContact){border-top:1px solid #F1FAFE}
+.shell :global(.top4RailActions span){font-size:9px;font-weight:500;letter-spacing:.16em;line-height:1}
+.shell :global(.top4RailActions .top4MenuToggle i){height:18px}
+.shell :global(.top4RailActions .top4MenuToggle i::before){top:5px}
+.shell :global(.top4RailActions .top4MenuToggle i::after){top:12px}
+.shell :global(.top4RailActions .top4MenuToggle[aria-expanded="true"] i::before),.shell :global(.top4RailActions .top4MenuToggle[aria-expanded="true"] i::after){top:9px}
+@media(max-width:800px){.shell :global(.top4RailActions){display:contents}.shell :global(.top4RailActions .top4MenuToggle){width:64px;height:48px;min-height:48px;gap:6px}.shell :global(.top4RailActions .top4RailContact){display:none}}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4RailActions .top4MenuToggle),.shell :global(.top4RailActions .top4RailContact){transition:none}}
+
+/* 装飾を外し、日本語のテキストリンクとしてまとめる。 */
+.shell :global(.top4RailActions){padding:12px 8px 18px}
+.shell :global(.top4RailActions .top4MenuToggle),.shell :global(.top4RailActions .top4RailContact){height:44px;min-height:44px;flex-direction:row;gap:8px;border:0;font-size:11px;font-weight:500;letter-spacing:.02em}
+.shell :global(.top4RailActions span){font-size:11px;font-weight:500;letter-spacing:.02em}
+.shell :global(.top4RailActions .top4MenuSymbol){font-size:14px;font-weight:400}
+.shell :global(.top4RailActions .top4MenuToggle:hover),.shell :global(.top4RailActions .top4RailContact:hover){background:transparent;color:#3DB8F5}
+@media(max-width:800px){.shell :global(.top4RailActions .top4RailContact){display:none}.shell :global(.top4RailActions .top4MenuToggle){width:80px}}
+
+/* 参考サイト寄りの小さな丸角ボタン。 */
+.shell :global(.top4RailActions){padding:14px 10px 18px;gap:8px}
+.shell :global(.top4RailActions .top4MenuToggle),.shell :global(.top4RailActions .top4RailContact){width:84px;height:38px;min-height:38px;align-self:center;flex-direction:row;gap:7px;border:0;border-radius:22px;background:#0E5FA3;color:#fff;font-size:10px;font-weight:500;letter-spacing:.02em}
+.shell :global(.top4RailActions span){font-size:10px;letter-spacing:.02em}
+.shell :global(.top4RailActions .top4MenuToggle i){width:15px;height:14px}
+.shell :global(.top4RailActions .top4MenuToggle i::before){top:4px}
+.shell :global(.top4RailActions .top4MenuToggle i::after){top:10px}
+.shell :global(.top4RailActions .top4MenuToggle[aria-expanded="true"] i::before),.shell :global(.top4RailActions .top4MenuToggle[aria-expanded="true"] i::after){top:7px}
+.shell :global(.top4RailActions .top4MenuToggle:hover),.shell :global(.top4RailActions .top4RailContact:hover){background:#0E5FA3;color:#fff}
+@media(max-width:800px){.shell :global(.top4RailActions .top4RailContact){display:none}.shell :global(.top4RailActions .top4MenuToggle){top:15px;width:84px}}
+
+/* 指定パレット：通常操作はそら、問い合わせCTAは濃い青。 */
+.shell :global(.top4RailActions .top4MenuToggle){background:#3DB8F5;color:#222222}
+.shell :global(.top4RailActions .top4RailContact){background:#0E5FA3;color:#FFFFFF;gap:5px}
+.shell :global(.top4RailActions .top4RailContact svg){flex-shrink:0}
+.shell :global(.top4RailActions .top4RailContact span){font-size:9px;letter-spacing:0}
+.shell :global(.top4RailActions .top4MenuToggle:hover){background:#DDF2FD;color:#0E5FA3}
+.shell :global(.top4RailActions .top4RailContact:hover){background:#3DB8F5;color:#222222}
+
+.shell :global(.top4RailActions .top4MenuToggle){background:#3DB8F5;color:#FFFFFF}
+.shell :global(.top4RailActions .top4MenuToggle i),.shell :global(.top4RailActions .top4RailContact svg){color:#FFFFFF}
+.shell :global(.top4RailActions .top4MenuToggle:hover){background:#3DB8F5;color:#FFFFFF}
+
+.shell :global(.top4RailActions .top4MenuIcon){display:block;flex-shrink:0;color:#FFFFFF;stroke:#FFFFFF}
+
+/* 中央のロゴと文字を背景の円より一回り小さくする。 */
+.shell :global(#onestop .acCore){transform:translate(-50%,-50%) scale(.85)}
+
+
+.shell :global(#onestop .acAlpha>span){font-size:20px;font-weight:500;text-align:center;letter-spacing:0;line-height:1.1}
+.shell :global(#onestop .top4AlphaSubtitle){display:block;margin-top:3px;font-size:10px;font-weight:inherit;line-height:1.3;letter-spacing:0}
+
+.shell :global(#onestop .acNtt img){width:56px;height:56px}
+.shell :global(#onestop .acNtt span){font-size:13px;font-weight:500}
+
+/* FVの背景線を薄くし、白地を際立たせる。 */
+.shell :global([data-main-hero] .hero>svg){filter:opacity(.65)}
+
+/* 白地と余白、細い罫線でまとめる案4のフッター。 */
+.shell :global(.top4Footer){display:grid;position:relative;margin:0;padding:48px clamp(28px,4vw,64px) 20px;grid-template-columns:minmax(0,.95fr) minmax(0,1.6fr);gap:32px 44px;border:0;border-top:1px solid #DDF2FD;border-radius:0;background:#FFFFFF;color:#222222}
+.shell :global(.top4FooterIntro){min-width:0}
+.shell :global(.top4FooterBrand){display:flex;flex-direction:row;gap:14px;align-items:center}
+.shell :global(.top4FooterBrand img){width:64px;height:56px;object-fit:contain}
+.shell :global(.top4FooterBrand>span){font-size:14px;font-weight:500;line-height:1.8;letter-spacing:.02em}
+.shell :global(.top4FooterBrand small){display:block;margin-top:8px;color:#0E5FA3;font-size:12px;font-weight:500;letter-spacing:.06em}
+.shell :global(.top4FooterIntro p){margin:18px 0 0;color:#647382;font-size:13px;font-weight:500;line-height:1.9}
+.shell :global(.top4FooterNav){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-content:start}
+.shell :global(.top4FooterNav h3){margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #DDF2FD;color:#0E5FA3;font-size:13px;font-weight:500;line-height:1.8;letter-spacing:.04em}
+.shell :global(.top4FooterNav a){display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:5px 0;color:#222222;font-size:13px;font-weight:500;line-height:1.8}
+.shell :global(.top4FooterNav a>span){font-size:12px;color:#0E5FA3;opacity:.5}
+.shell :global(.top4Footer a:hover){color:#0E5FA3;text-decoration:underline;text-underline-offset:5px}
+.shell :global(.top4FooterBottom){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid #DDF2FD;color:#647382;font-size:11px;font-weight:500;line-height:1.8}
+.shell :global(.top4FooterBottom small){font-size:11px;letter-spacing:.03em}
+@media(max-width:1050px){.shell :global(.top4Footer){grid-template-columns:1fr;gap:28px}.shell :global(.top4FooterBrand){flex-direction:row;align-items:center;gap:20px}}
+@media(max-width:700px){
+.shell :global(.top4Footer){padding:32px 24px 20px;gap:24px}
+.shell :global(.top4FooterBrand img){width:52px;height:46px}
+.shell :global(.top4FooterBrand>span){font-size:12px}
+.shell :global(.top4FooterBrand small){font-size:11px}
+.shell :global(.top4FooterNav){grid-template-columns:1fr 1fr;gap:28px 24px}
+.shell :global(.top4FooterNav>div:last-child){grid-column:1/-1}
+.shell :global(.top4FooterNav h3){margin-bottom:12px}
+.shell :global(.top4FooterNav a){min-height:44px}
+.shell :global(.top4FooterBottom){flex-direction:column;align-items:flex-start}
+}
+
+.shell :global(.top4FooterBrand>span){display:block;width:max-content;max-width:100%}
+.shell :global(.top4FooterBrand .top4FooterEnglish){display:flex;justify-content:space-between;width:0;min-width:100%;font-size:13px;letter-spacing:0;color:#0E5FA3}
+.shell :global(.top4FooterEnglish i){font-style:normal}
+.shell :global(.top4Footer .footerSocialPlaceholders){display:flex;gap:12px;margin-top:18px}
+.shell :global(.top4Footer .footerSocialPlaceholders>span){display:grid;width:36px;height:36px;border:1px solid #DDF2FD;border-radius:50%;color:#0E5FA3;place-items:center}
+.shell :global(.top4Footer .footerSocialPlaceholders svg){width:20px;height:20px}
+
+.shell :global(.top4Footer .footerSocialPlaceholders>span){width:88px;height:36px;border-style:dashed;border-radius:6px;font-size:11px;font-weight:500}
+.shell :global(.top4FooterBrand .top4FooterEnglish){display:block;width:auto;min-width:0;font-size:.85em;line-height:1.5;letter-spacing:.03em;white-space:normal}
+.shell :global(.top4Footer .footerSocialPlaceholders>span){display:block;width:36px;height:36px;border:1px dashed #b8d5e5;border-radius:50%}
+.shell :global(.top4FooterBrand .footerBrandCopy){display:flex;width:226px;max-width:none;flex-direction:column;gap:9px;line-height:1}
+.shell :global(.top4FooterBrand .footerBrandCopy>span){display:block;width:100%;font-size:12px;font-weight:700;text-align:justify;text-align-last:justify;line-height:1;white-space:nowrap;letter-spacing:0}
+.shell :global(.top4FooterBrand .footerBrandCopy>span[lang="en"]){font-family:"Hiragino Sans",sans-serif;font-size:17px;text-align:left;text-align-last:auto}
+.shell :global(.top4FooterBrand .footerBrandCopy>small){margin-top:3px;font-size:10px;line-height:1.5}
+
+.shell :global(.top4FooterNav .top4FooterArrow){display:block;width:14px;height:8px;flex-shrink:0;position:relative;opacity:.7}
+.shell :global(.top4FooterArrow)::before{content:"";position:absolute;top:3px;left:0;width:13px;border-top:1px solid currentColor}
+.shell :global(.top4FooterArrow)::after{content:"";position:absolute;top:1px;right:0;width:5px;height:5px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+
+.shell :global(.top4Footer .top4FooterBrand:hover){color:inherit;text-decoration:none}
+
+.shell :global(.top4Message){display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;padding:64px clamp(24px,4vw,64px);background:#FFFFFF;border-bottom:1px solid #DDF2FD}
+.shell :global(.top4Message>p){grid-column:1/-1;margin:0;color:#0E5FA3;font-size:11px;font-weight:500;letter-spacing:.16em}
+.shell :global(.top4Message h2){margin:0;font-size:clamp(28px,3vw,42px);line-height:1.5;font-weight:700;letter-spacing:-.03em}
+.shell :global(.top4Message h2 span){color:#0E5FA3}
+.shell :global(.top4Message>div){align-self:center;color:#52616f;font-size:14px;line-height:2.1}
+.shell :global(.top4Social){padding:88px clamp(24px,4vw,64px);background:#F1FAFE}
+.shell :global(.top4Social header){display:block;margin:0 0 40px}
+.shell :global(.top4Social header p){margin:0 0 16px;color:#0E5FA3;font-size:11px;letter-spacing:.16em;font-weight:500}
+.shell :global(.top4Social h2){margin:0 0 18px;font-size:clamp(28px,3vw,40px);font-weight:700;line-height:1.5;letter-spacing:-.03em}
+.shell :global(.top4Social h2 span){color:#0E5FA3}
+.shell :global(.top4Social header>div){color:#52616f;font-size:14px;line-height:1.9}
+.shell :global(.top4SocialChannels){display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.shell :global(.top4SocialChannels article){min-width:0}
+.shell :global(.top4SocialLabel){display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:20px}
+.shell :global(.top4SocialLabel h3){margin:0;color:#0E5FA3;font-size:24px;font-weight:500}
+.shell :global(.top4SocialLabel>span){font-size:11px;color:#52616f}
+.shell :global(.top4InstagramPosts),.shell :global(.top4TiktokPosts){display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shell :global(.top4SocialPlaceholder){display:grid;aspect-ratio:1;place-items:center;background:#FFFFFF;border:1px dashed #a9cde0;border-radius:12px;color:#0E5FA3}
+.shell :global(.top4SocialPlaceholder>span){font-size:10px;letter-spacing:.14em;font-weight:500;opacity:.7}
+.shell :global(.top4TiktokPosts .top4SocialPlaceholder){aspect-ratio:9/16}
+@media(max-width:800px){
+.shell :global(.top4Message){grid-template-columns:1fr;padding:40px 24px;gap:20px}
+.shell :global(.top4Social){padding:56px 24px}
+.shell :global(.top4SocialChannels){grid-template-columns:1fr;gap:36px}
+}
+
+/* 大きな英字と、位置をずらしたイラスト・紹介文の構成。 */
+.shell :global(.top4Message){display:block;position:relative;isolation:isolate;margin:0;padding:64px 0 32px;border:0;border-radius:0;background:#FFFFFF;overflow:hidden}
+.shell :global(.top4Message .top4MessageEnglish){display:block;position:relative;margin:0 0 -40px 4%;color:#0E5FA3;font-family:Arial,sans-serif;font-size:clamp(60px,8.6vw,144px);font-weight:700;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.shell :global(.top4MessageScene){position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:220px auto;gap:32px 40px;margin:0 clamp(24px,4vw,64px);align-items:center}
+.shell :global(.top4MessageSmallArt){display:grid;width:64%;height:220px;position:relative;margin-left:12px;place-items:center;border:1px dashed #a9cde0;border-radius:48% 52% 48% 42%;background:#F1FAFE;grid-column:1;grid-row:1}
+.shell :global(.top4MessageHeading){grid-column:1;grid-row:2;padding:12px 0 0;z-index:1}
+.shell :global(.top4MessageHeading>p){margin:0 0 20px;color:#0E5FA3;font-size:10px;font-weight:500;letter-spacing:.12em}
+.shell :global(.top4MessageHeading h2){margin:0 0 24px;font-size:clamp(24px,2.6vw,38px);font-weight:700;line-height:1.65;letter-spacing:-.035em}
+.shell :global(.top4MessageHeading h2>span){color:#0E5FA3}
+.shell :global(.top4MessageHeading>div){color:#52616f;font-size:13px;font-weight:500;line-height:2.1}
+.shell :global(.top4MessageMainArt){display:grid;grid-column:2;grid-row:1/3;min-width:0;aspect-ratio:1;position:relative;margin-top:100px;place-items:center;border:1px dashed #a9cde0;border-radius:16px;background:#F1FAFE}
+.shell :global(.top4MessageSmallArt>span),.shell :global(.top4MessageMainArt>span){color:#0E5FA3;font-size:10px;font-weight:500;letter-spacing:.1em;text-align:center;padding:16px;opacity:.65}
+@media(max-width:800px){
+.shell :global(.top4Message){padding:40px 0 20px}
+.shell :global(.top4Message .top4MessageEnglish){font-size:64px;margin-bottom:-20px}
+.shell :global(.top4MessageScene){grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:24px 16px;margin:0 24px}
+.shell :global(.top4MessageSmallArt){width:100%;height:150px;margin:0;grid-row:1}
+.shell :global(.top4MessageMainArt){grid-row:1;min-height:180px;margin-top:64px}
+.shell :global(.top4MessageHeading){grid-column:1/-1;grid-row:2;padding-top:0}
+.shell :global(.top4MessageHeading h2){font-size:26px}
+.shell :global(.top4MessageHeading>div){font-size:12px}
+}
+
+.shell :global(.top4IntroDivider){display:flex;align-items:center;gap:24px;margin:0 clamp(24px,4vw,64px) 40px;color:#0E5FA3}
+.shell :global(.top4IntroDividerLabel){display:flex;align-items:center;gap:12px;flex-shrink:0;font-family:Arial,sans-serif;font-size:15px;font-weight:500;letter-spacing:.16em}
+.shell :global(.top4IntroDividerLabel)::before{content:"";width:10px;height:10px;flex-shrink:0;border-radius:50%;background:#3DB8F5}
+.shell :global(.top4IntroDividerLine){flex:1;background:#DDF2FD}
+.shell :global(.top4IntroDividerCaption){flex-shrink:0;font-size:11px;font-weight:500;letter-spacing:.06em}
+@media(max-width:800px){.shell :global(.top4IntroDivider){margin:0 24px 28px;gap:14px}.shell :global(.top4IntroDividerLabel){font-size:12px;letter-spacing:.1em}.shell :global(.top4IntroDividerCaption){font-size:10px}}
+
+
+.shell :global(.top4Initiatives){padding:0 clamp(24px,4vw,64px) 88px;background:#FFFFFF}
+.shell :global(.top4Initiatives header){display:block;margin-bottom:32px}
+.shell :global(.top4Initiatives header p){margin:0 0 12px;color:#0E5FA3;font-size:11px;font-weight:500;letter-spacing:.14em}
+.shell :global(.top4Initiatives h2){margin:0;font-size:clamp(26px,2.7vw,36px);font-weight:700;line-height:1.5}
+.shell :global(.top4InitiativeCards){display:grid;grid-template-columns:1fr 1fr;gap:36px 28px}
+.shell :global(.top4InitiativeCards>a){display:block;min-width:0;border:0;border-radius:0;background:transparent}
+.shell :global(.top4InitiativeImage){aspect-ratio:2.5/1;overflow:hidden;border-radius:8px;background:#FFFFFF}
+.shell :global(.top4InitiativeImage img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.shell :global(.top4InitiativeCopy){padding:18px 0 0}
+.shell :global(.top4InitiativeCopy small){color:#0E5FA3;font-size:10px;font-weight:500;letter-spacing:.1em}
+.shell :global(.top4InitiativeCopy h3){margin:8px 0 0;font-size:22px;line-height:1.5;font-weight:700;color:#222222}
+.shell :global(.top4InitiativeCopy>span){position:absolute;right:24px;top:50%;transform:translateY(-50%);color:#0E5FA3;font-size:22px}
+.shell :global(.top4InitiativeCards>a:hover img){transform:scale(1.03)}
+@media(max-width:700px){.shell :global(.top4Initiatives){padding:0 24px 56px}.shell :global(.top4InitiativeCards){grid-template-columns:1fr;gap:20px}.shell :global(.top4InitiativeCopy h3){font-size:20px}}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4InitiativeImage img){transition:none}}
+
+.shell :global(.top4MessageSmallArt),.shell :global(.top4MessageMainArt),.shell :global(.top4SocialPlaceholder){border:0}
+
+/* 地図と数字で地域の会社像を伝える。 */
+.shell :global(.top4About){padding:0 clamp(24px,4vw,64px) 96px;background:#FFFFFF}
+.shell :global(.top4About header){display:block;margin-bottom:36px}
+.shell :global(.top4About header>p){margin:0 0 16px;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em}
+.shell :global(.top4About h2){margin:0;font-size:clamp(28px,3.1vw,42px);font-weight:700;line-height:1.5;letter-spacing:-.035em}
+.shell :global(.top4About h2 span){color:#0E5FA3}
+.shell :global(.top4AboutBody){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.shell :global(.top4AboutMap){min-height:440px;border-radius:24px;background:#F1FAFE}
+.shell :global(.top4AboutDetails>p){margin:0 0 24px;color:#52616f;font-size:14px;font-weight:500;line-height:2}
+.shell :global(.top4AboutNumbers){display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin:0 0 28px}
+.shell :global(.top4AboutNumbers>div){padding-top:16px;border-top:1px solid #DDF2FD;min-width:0}
+.shell :global(.top4AboutNumbers dt){margin-bottom:12px;color:#52616f;font-size:12px;font-weight:500}
+.shell :global(.top4AboutNumbers dd){display:flex;align-items:baseline;gap:8px;margin:0;line-height:1}
+.shell :global(.top4AboutNumbers strong){color:#0E5FA3;font-family:Arial,sans-serif;font-size:clamp(32px,3.4vw,48px);font-weight:500;letter-spacing:-.05em}
+.shell :global(.top4AboutNumbers dd>span){color:#0E5FA3;font-size:13px;font-weight:500}
+.shell :global(.top4AboutNumbers .top4AboutLocations){grid-column:1/-1;padding-top:0;border-top:0}
+.shell :global(.top4AboutLocations strong){font-size:104px;color:#3DB8F5;letter-spacing:-.06em}
+.shell :global(.top4AboutLocations dd>span){font-size:20px}
+.shell :global(.top4AboutDetails>a){display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #0E5FA3;color:#0E5FA3;font-size:13px;font-weight:500}
+.shell :global(.top4AboutDetails>a:hover){color:#3DB8F5}
+@media(max-width:800px){.shell :global(.top4About){padding:0 24px 56px}.shell :global(.top4AboutBody){grid-template-columns:1fr;gap:28px}.shell :global(.top4AboutMap){min-height:300px}.shell :global(.top4AboutLocations strong){font-size:88px}.shell :global(.top4AboutNumbers strong){font-size:38px}.shell :global(.top4AboutNumbers .top4AboutLocations strong){font-size:88px}}
+
+/* スクロールで重なる動きは保ち、カード内の情報を整理する。 */
+.shell :global(.top4Services){padding:32px clamp(24px,4vw,64px) 88px;background:#FFFFFF}
+.shell :global(.top4Services>header){display:flex;align-items:flex-start;justify-content:space-between;gap:32px;margin-bottom:36px}
+.shell :global(.top4Services>header>p){margin:8px 0 0;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em}
+.shell :global(.top4Services h2){margin:0;font-size:clamp(28px,3vw,40px);font-weight:700;line-height:1.5;letter-spacing:-.03em}
+.shell :global(.top4Services h2 span){color:#0E5FA3}
+.shell :global(.top4ServiceStack){display:flex;flex-direction:column;gap:32px}
+.shell :global(.top4ServicePanel){position:sticky;top:var(--service-top);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:40px;min-height:440px;padding:40px;border:1px solid #DDF2FD;border-radius:24px;background:#FFFFFF;box-shadow:0 -6px 24px #0E5FA308}
+.shell :global(.top4ServicePanel01){background:#DDF2FD}
+.shell :global(.top4ServicePanel02){background:#F1FAFE}
+.shell :global(.top4ServiceMeta){display:flex;align-items:center;gap:16px;color:#0E5FA3}
+.shell :global(.top4ServiceMeta>span){font-family:Arial,sans-serif;font-size:32px;font-weight:400;line-height:1}
+.shell :global(.top4ServiceMeta>small){font-size:10px;font-weight:500;letter-spacing:.12em}
+.shell :global(.top4ServicePanel h3){margin:24px 0 12px;font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.4;letter-spacing:-.03em}
+.shell :global(.top4ServiceCatch){margin:0 0 12px;color:#0E5FA3;font-size:16px;font-weight:500;line-height:1.7}
+.shell :global(.top4ServiceDescription){max-width:420px;margin:0;color:#52616f;font-size:13px;line-height:1.9}
+.shell :global(.top4ServicePanel ul){display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 24px;padding:0;list-style:none}
+.shell :global(.top4ServicePanel li){color:#52616f;font-size:11px;font-weight:500}
+.shell :global(.top4ServiceText>a){display:flex;width:170px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #0E5FA3;color:#0E5FA3;font-size:13px;font-weight:500}
+.shell :global(.top4ServiceText>a:hover){color:#222222}
+.shell :global(.top4ServiceArt){width:100%;aspect-ratio:1;border-radius:50%;background:#FFFFFF}
+.shell :global(.top4ServicePanel03 .top4ServiceArt){background:#F1FAFE}
+@media(max-width:800px){
+.shell :global(.top4Services){padding:24px 24px 56px}
+.shell :global(.top4Services>header){flex-direction:column;gap:18px}
+.shell :global(.top4ServicePanel){top:calc(80px + var(--service-top));grid-template-columns:1fr;gap:24px;padding:28px;min-height:0}
+.shell :global(.top4ServicePanel h3){font-size:28px;margin-top:18px}
+.shell :global(.top4ServiceArt){width:55%;max-width:200px;justify-self:end}
+.shell :global(.top4ServiceCatch){font-size:14px}
+}
+
+.shell :global(.top4Services>header){flex-direction:column;align-items:flex-start;gap:18px}
+.shell :global(.top4Services>header>p){margin:0}
+.shell :global(.top4ServicesDescription){color:#52616f;font-size:14px;font-weight:500;line-height:2}
+@media(max-width:800px){.shell :global(.top4ServicesDescription){font-size:13px}}
+
+.shell :global(.top4AboutDescription){margin-top:24px;color:#52616f;font-size:14px;font-weight:500;line-height:2}
+
+.shell :global(.top4AboutDetails){display:flex;min-height:0;flex-direction:column;justify-content:space-between}
+.shell :global(.top4AboutNumbers){margin-bottom:24px}
+.shell :global(.top4AboutDetails>a){margin-top:auto}
+@media(max-width:800px){.shell :global(.top4AboutDetails){gap:12px}}
+
+.shell :global(.top4AboutNumbers .top4AboutNumberNote){display:block;margin-top:14px;color:#52616f;font-size:12px;font-weight:500;line-height:1.9}
+.shell :global(.top4AboutNumbers .top4AboutLocations .top4AboutNumberNote){font-size:14px}
+
+/* 下段も本文14px、英字ラベル12pxの階層と共通の左右余白でそろえる。 */
+.shell :global(.top4Strength),.shell :global(.top4News){padding:72px clamp(24px,4vw,64px) 88px}
+.shell :global(.top4Strength header),.shell :global(.top4News header){display:block;margin-bottom:36px}
+.shell :global(.top4Strength header>p),.shell :global(.top4News header>p),.shell :global(.top4Recruit .top4SectionLabel){margin:0 0 18px;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.14em}
+.shell :global(.top4Strength h2),.shell :global(.top4Recruit h2),.shell :global(.top4News h2){margin:0;font-size:clamp(28px,3vw,40px);font-weight:700;line-height:1.5;letter-spacing:-.03em}
+.shell :global(.top4Strength h2 span){color:#0E5FA3}
+.shell :global(.top4StrengthGrid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.shell :global(.top4StrengthGrid article){min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.shell :global(.top4StrengthArt){width:100%;aspect-ratio:1.7;border-radius:20px;background:#F1FAFE;margin-bottom:24px}
+.shell :global(.top4StrengthNumber){color:#3DB8F5;font-family:Arial,sans-serif;font-size:32px;font-weight:400;line-height:1}
+.shell :global(.top4StrengthGrid h3){margin:16px 0 12px;font-size:20px;font-weight:700;line-height:1.6;letter-spacing:-.02em}
+.shell :global(.top4StrengthGrid p){margin:0;color:#52616f;font-size:14px;font-weight:500;line-height:1.95}
+.shell :global(.top4Recruit){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px;padding:64px clamp(24px,4vw,64px);background:#DDF2FD}
+.shell :global(.top4RecruitArt){min-height:360px;border-radius:24px;background:#FFFFFF80}
+.shell :global(.top4RecruitCopy>p:not(.top4SectionLabel)){margin:24px 0;color:#52616f;font-size:14px;font-weight:500;line-height:2}
+.shell :global(.top4RecruitCopy>a){display:flex;max-width:240px;align-items:center;justify-content:space-between;gap:24px;padding:15px 24px;border-radius:999px;background:#0E5FA3;color:#FFFFFF;font-size:13px;font-weight:500}
+.shell :global(.top4RecruitCopy>a:hover){background:#222222}
+.shell :global(.top4News){display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.shell :global(.top4News header>a){display:flex;max-width:180px;justify-content:space-between;gap:24px;margin-top:24px;padding:10px 0;border-bottom:1px solid #0E5FA3;color:#0E5FA3;font-size:13px;font-weight:500}
+.shell :global(.top4NewsList>a){display:grid;grid-template-columns:100px minmax(0,1fr) 20px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid #DDF2FD;color:#222222;font-size:14px;font-weight:500}
+.shell :global(.top4NewsList>a:first-child){border-top:1px solid #DDF2FD}
+.shell :global(.top4NewsList time){color:#647382;font-family:Arial,sans-serif;font-size:12px;font-weight:400}
+.shell :global(.top4NewsList i){color:#0E5FA3;font-style:normal}
+.shell :global(.top4NewsList>a:hover){color:#0E5FA3}
+@media(max-width:800px){
+.shell :global(.top4Strength),.shell :global(.top4News){padding:48px 24px 56px}
+.shell :global(.top4StrengthGrid){grid-template-columns:1fr;gap:36px}
+.shell :global(.top4StrengthArt){max-height:240px;margin-bottom:18px}
+.shell :global(.top4Recruit){grid-template-columns:1fr;gap:28px;padding:40px 24px}
+.shell :global(.top4RecruitArt){min-height:240px}
+.shell :global(.top4News){grid-template-columns:1fr;gap:24px}
+.shell :global(.top4News header){margin-bottom:0}
+.shell :global(.top4NewsList>a){grid-template-columns:80px minmax(0,1fr) 16px;gap:12px;font-size:13px}
+}
+
+/* ABOUT ALPHAを全セクションの文字組み・余白の基準にする。 */
+.shell :global(.top4Services),.shell :global(.top4Strength),.shell :global(.top4Initiatives),.shell :global(.top4Recruit),.shell :global(.top4Social),.shell :global(.top4News){padding:0 clamp(24px,4vw,64px) 96px;background:#FFFFFF}
+.shell :global(.top4Services>header),.shell :global(.top4Strength>header),.shell :global(.top4Initiatives>header),.shell :global(.top4Recruit>header),.shell :global(.top4Social>header),.shell :global(.top4News>header){display:block;margin:0 0 36px}
+.shell :global(.top4Services>header>p),.shell :global(.top4Strength>header>p),.shell :global(.top4Initiatives>header>p),.shell :global(.top4Recruit>header>p),.shell :global(.top4Social>header>p),.shell :global(.top4News>header>p){margin:0 0 16px;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.8;letter-spacing:.14em}
+.shell :global(.top4Services h2),.shell :global(.top4Strength h2),.shell :global(.top4Initiatives h2),.shell :global(.top4Recruit h2),.shell :global(.top4Social h2),.shell :global(.top4News h2){margin:0;color:#222222;font-size:clamp(28px,3.1vw,42px);font-weight:700;line-height:1.5;letter-spacing:-.035em}
+.shell :global(.top4Recruit h2 span){color:#0E5FA3}
+.shell :global(.top4ServicesDescription),.shell :global(.top4Recruit>header>div),.shell :global(.top4Social>header>div){margin-top:24px;color:#52616f;font-size:14px;font-weight:500;line-height:2}
+.shell :global(.top4Recruit){display:block}
+.shell :global(.top4RecruitBody){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.shell :global(.top4RecruitArt){min-height:320px;background:#F1FAFE;border-radius:24px}
+.shell :global(.top4RecruitCopy){display:flex;flex-direction:column;justify-content:space-between}
+.shell :global(.top4RecruitCopy>p){margin:0;color:#52616f;font-size:14px;font-weight:500;line-height:2}
+.shell :global(.top4RecruitCopy>a){max-width:none;padding:14px 0;border:0;border-bottom:1px solid #0E5FA3;border-radius:0;background:transparent;color:#0E5FA3;font-size:13px;font-weight:500}
+.shell :global(.top4RecruitCopy>a:hover){background:transparent;color:#3DB8F5}
+.shell :global(.top4News){display:block}
+.shell :global(.top4News header>a){margin-top:20px}
+.shell :global(.top4SocialPlaceholder){background:#F1FAFE;border-radius:24px}
+@media(max-width:800px){
+.shell :global(.top4Services),.shell :global(.top4Strength),.shell :global(.top4Initiatives),.shell :global(.top4Recruit),.shell :global(.top4Social),.shell :global(.top4News){padding:0 24px 56px}
+.shell :global(.top4RecruitBody){grid-template-columns:1fr;gap:28px}
+.shell :global(.top4RecruitArt){min-height:240px}
+.shell :global(.top4RecruitCopy){gap:24px}
+}
+
+/* 項目名と説明文もABOUTの文章と同じ書体・太さにそろえる。 */
+.shell :global(.top4AboutDescription),.shell :global(.top4StrengthGrid p){font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+.shell :global(.top4StrengthGrid h3){font-family:"Noto Sans JP",sans-serif;font-size:18px;font-weight:500;line-height:1.8;letter-spacing:0}
+
+/* 全体の本文・項目名をABOUTの基準に統一。FV・ロゴ・CTAは対象外。 */
+.shell :global(.top4MessageHeading>div),.shell :global(.top4ServicesDescription),.shell :global(.top4ServiceDescription),.shell :global(.top4AboutNumberNote),.shell :global(.top4AboutLocations .top4AboutNumberNote),.shell :global(.top4Recruit>header>div),.shell :global(.top4RecruitCopy>p),.shell :global(.top4Social>header>div){font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+.shell :global(.top4ServicePanel h3),.shell :global(.top4InitiativeCopy h3),.shell :global(.top4SocialLabel h3){font-family:"Noto Sans JP",sans-serif;font-size:18px;font-weight:500;line-height:1.8;letter-spacing:0}
+.shell :global(.top4ServiceCatch){font-size:14px;font-weight:500;line-height:2;letter-spacing:0}
+.shell :global(.top4ServicePanel li),.shell :global(.top4SocialLabel>span){font-size:12px;font-weight:400;line-height:1.8;letter-spacing:0}
+.shell :global(.top4NewsList>a){font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+.shell :global(.top4Strength>header>p),.shell :global(.top4News>header>p){line-height:1.8}
+.shell :global(#onestop h2){font-size:clamp(28px,3.1vw,42px)!important;font-weight:700!important;line-height:1.5!important;letter-spacing:-.035em}
+.shell :global(#onestop>div:last-child>p){font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+.shell :global(#onestop>div:last-child>div:last-child>div>span:last-child){font-size:14px;font-weight:400!important;line-height:2}
+.shell :global(.top4RecruitCopy>p:not(.top4SectionLabel)){font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+
+.shell :global(.top4SocialChannels){grid-template-columns:1fr}
+.shell :global(.top4InstagramPosts){grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shell :global(.top4TiktokLink){display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid #DDF2FD}
+.shell :global(.top4TiktokLink>p){margin:0;color:#52616f;font-size:14px;font-weight:400;line-height:2}
+.shell :global(.top4TiktokButton){display:flex;align-items:center;justify-content:space-between;gap:32px;flex-shrink:0;padding:14px 24px;border:1px solid #DDF2FD;border-radius:999px;color:#0E5FA3;font-size:13px;font-weight:500}
+@media(max-width:700px){.shell :global(.top4InstagramPosts){gap:12px}.shell :global(.top4TiktokLink){align-items:flex-start;flex-direction:column;gap:16px}}
+
+.shell :global(.top4Initiatives h2 span){color:#0E5FA3}
+.shell :global(.top4InitiativesDescription){margin-top:24px;color:#52616f;font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;line-height:2}
+.shell :global(.top4InitiativePlaceholder){background:#F1FAFE}
+
+.shell :global(.top4Contact){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);align-items:center;gap:56px;margin:0 clamp(24px,4vw,64px);padding:64px 0 72px;border-top:1px solid #DDF2FD;background:#FFFFFF;color:#222222}
+.shell :global(.top4Contact header){display:block}
+.shell :global(.top4Contact header>p){margin:0 0 20px;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.8;letter-spacing:.14em}
+.shell :global(.top4Contact h2){margin:0;font-size:clamp(28px,3.1vw,42px);font-weight:700;line-height:1.5;letter-spacing:-.035em}
+.shell :global(.top4ContactOptions){display:flex;flex-direction:column;gap:24px}
+.shell :global(.top4ContactForm){display:flex;flex-direction:column;gap:10px;padding:24px 28px;border-radius:12px;background:#0E5FA3;color:#FFFFFF;transition:background .2s}
+.shell :global(.top4ContactForm>small){font-size:11px;font-weight:400;line-height:1.6}
+.shell :global(.top4ContactForm>span){display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:20px;font-weight:500;line-height:1.6}
+.shell :global(.top4ContactForm:hover),.shell :global(.top4ContactForm:focus-visible){background:#3DB8F5}
+.shell :global(.top4ContactPhone){display:flex;align-items:flex-start;flex-direction:column;gap:8px;padding:0 28px;color:#0E5FA3}
+.shell :global(.top4ContactPhone small){color:#52616f;font-size:11px;font-weight:400;line-height:1.8}
+.shell :global(.top4ContactPhone>span){font-family:Arial,sans-serif;font-size:30px;font-weight:500;line-height:1.2;letter-spacing:.02em}
+.shell :global(.top4ContactPhone:hover>span){text-decoration:underline;text-underline-offset:5px}
+@media(max-width:800px){.shell :global(.top4Contact){grid-template-columns:1fr;margin:0 24px;padding:40px 0 48px;gap:28px}.shell :global(.top4ContactForm){padding:20px 24px}.shell :global(.top4ContactPhone){padding:0 24px}}
+
+/* 淡い面と二つの窓口で、CTAにまとまりを持たせる。 */
+.shell :global(.top4Contact){position:relative;isolation:isolate;margin:0 clamp(24px,4vw,64px) 64px;padding:48px;gap:40px;border:0;border-radius:24px;background:#F1FAFE;overflow:hidden}
+.shell :global(.top4Contact)::before{content:"";position:absolute;z-index:-1;left:-60px;bottom:-180px;width:340px;height:340px;border:1px solid #DDF2FD;border-radius:50%;pointer-events:none}
+.shell :global(.top4ContactOptions){gap:14px}
+.shell :global(.top4ContactForm){padding:24px;border-radius:14px;box-shadow:0 8px 24px #0E5FA312}
+.shell :global(.top4ContactPhone){padding:20px 24px;border:1px solid #DDF2FD;border-radius:14px;background:#FFFFFF}
+@media(max-width:800px){.shell :global(.top4Contact){margin:0 24px 40px;padding:32px 24px;gap:28px;border-radius:20px}}
+
+.shell :global(.top4Contact h2){font-size:clamp(24px,2.3vw,32px);line-height:1.65;letter-spacing:-.02em}
+@media(min-width:801px){.shell :global(.top4Contact h2){font-size:clamp(22px,2vw,28px)}}
+
+.shell :global(.top4ContactDescription){margin-top:20px;color:#52616f;font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+
+@media(max-width:800px){.shell :global(.top4ContactPcBreak){display:none}}
+
+.shell :global(.top4FooterMessage strong){display:block;margin-bottom:10px;color:#0E5FA3;font-size:14px;font-weight:500;line-height:1.8}
+.shell :global(.top4FooterMessage>span){display:block;font-size:12px;font-weight:400;line-height:2}
+
+.shell :global(.top4RailSocialPlaceholders){display:flex;justify-content:center;gap:10px;padding:12px 0 18px}
+.shell :global(.top4RailSocialPlaceholders>span){display:block;flex-shrink:0;width:28px;height:28px;border:1px dashed #b8d5e5;border-radius:50%}
+@media(max-width:800px){.shell :global(.top4RailSocialPlaceholders){display:none}}
+
+.shell :global(.top4InitiativeCards){grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.shell :global(.top4InitiativeImage){aspect-ratio:1.8/1}
+.shell :global(.top4InitiativeCopy h3){font-size:16px}
+@media(max-width:1100px){.shell :global(.top4InitiativeCards){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shell :global(.top4InitiativeCards){grid-template-columns:1fr}.shell :global(.top4InitiativeImage){aspect-ratio:2.5/1}}
+.shell :global(.top4InitiativeImage img[src="/demo4/top-dx.jpg"]){width:80%;height:100%;object-fit:contain;object-position:left center;transform:none}
+.shell :global(.top4InitiativeCards>a:hover img[src="/demo4/top-dx.jpg"]){transform:none}
+.shell :global(.top4InitiativeCards>a:nth-child(2) .top4InitiativeImage){display:flex;align-items:center;justify-content:flex-start;overflow:visible}
+.shell :global(.top4InitiativeImage img[src="/demo4/top-dx.jpg"]){display:block;width:80%;height:auto;max-height:100%;object-fit:contain;object-position:left center;transform:none}
+/* DXの上下に余白を確保し、画像全体を枠内に収める。 */
+.shell :global(.top4InitiativeImage img[src="/demo4/top-dx.jpg"]){width:100%;height:100%;max-height:none;padding:16px 20px;box-sizing:border-box;object-fit:contain;object-position:left center;transform:none}
+.shell :global(.top4InitiativeImage img[src="/demo4/top-sdgs.jpg"]){width:100%;height:100%;padding:16px 20px;box-sizing:border-box;object-fit:contain;object-position:left center;transform:none}
+.shell :global(.top4InitiativeCards>a:hover img[src="/demo4/top-sdgs.jpg"]){transform:none}
+.shell :global(.top4RecruitCopy){justify-content:flex-start;gap:24px}
+.shell :global(.top4RecruitBody){align-items:center}
+
+.shell :global(.top4RecruitBody){grid-template-columns:1fr;gap:24px}
+.shell :global(.top4RecruitArt){width:100%;min-height:0;aspect-ratio:2.8/1}
+.shell :global(.top4RecruitCopy){flex-direction:row;align-items:center;justify-content:space-between;gap:32px}
+.shell :global(.top4RecruitCopy>a){min-width:220px;flex-shrink:0}
+@media(max-width:800px){.shell :global(.top4RecruitArt){aspect-ratio:1.7/1}.shell :global(.top4RecruitCopy){flex-direction:column;align-items:stretch;gap:20px}.shell :global(.top4RecruitCopy>a){min-width:0}}
+.shell :global(.top4RecruitCopy){justify-content:flex-end}
+
+/* 固定480pxの回転図を、枠の実幅に合わせて縮小する。 */
+.shell :global(.top4OrbitFrame){position:relative;container-type:inline-size;width:100%;max-width:480px;aspect-ratio:1;justify-self:center}
+.shell :global(.top4OrbitDrawing){position:absolute;left:0;top:0;width:480px;height:480px;transform-origin:top left;transform:scale(calc(100cqw / 480px))}
+.shell :global(.top4OrbitCopy){min-width:0}
+@media(max-width:1100px){
+.shell :global(#onestop){grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding:56px clamp(24px,4vw,64px)!important}
+.shell :global(.top4OrbitCopy){width:100%;max-width:640px;justify-self:center}
+.shell :global(.top4OrbitCopy>div:first-child){font-size:clamp(24px,5.5vw,44px)!important}
+}
+@media(max-width:600px){
+.shell :global(#onestop){padding:40px 24px!important;gap:28px!important}
+.shell :global(.top4OrbitCopy h2){font-size:26px!important}
+.shell :global(.top4OrbitCopy>div:last-child>div){align-items:flex-start!important}
+.shell :global(.top4OrbitCopy>div:last-child>div>span:first-child){flex-shrink:0}
+}
+
+.shell :global(.top4SupportPoints){display:flex;flex-direction:column;margin-top:8px}
+.shell :global(.top4SupportPoints article){padding:18px 0;border-top:1px solid #DDF2FD}
+.shell :global(.top4SupportPoints small){display:block;margin-bottom:6px;color:#0E5FA3;font-family:Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.1em;line-height:1.6}
+.shell :global(.top4SupportPoints h3){margin:0 0 6px;color:#222222;font-size:18px;font-weight:500;line-height:1.8;letter-spacing:0}
+.shell :global(.top4SupportPoints p){margin:0;color:#52616f;font-size:14px;font-weight:400;line-height:2;letter-spacing:0}
+
+.shell :global(.top4SupportPoints h3){display:flex;align-items:baseline;gap:12px}
+.shell :global(.top4SupportNumber){color:#3DB8F5;font-family:Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.8}
+.shell :global(.top4RailSocialPlaceholders>span),.shell :global(.top4Footer .footerSocialPlaceholders>span){border:0;overflow:hidden;background:#FFFFFF}
+.shell :global(.top4RailSocialPlaceholders img),.shell :global(.top4Footer .footerSocialPlaceholders img){display:block;width:100%;height:100%;object-fit:contain}
+
+.shell :global(.top4SocialLabel h3){display:flex;align-items:center;gap:10px}
+.shell :global(.top4SocialLabel h3 img){display:block;width:28px;height:28px;object-fit:contain;flex-shrink:0}
+
+.shell :global(.top4TiktokLink){padding-top:28px;margin-top:36px}
+.shell :global(.top4TiktokIntro h3){display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#0E5FA3;font-size:18px;font-weight:500;line-height:1.8}
+.shell :global(.top4TiktokIntro h3 img){display:block;width:28px;height:28px;object-fit:contain;flex-shrink:0}
+.shell :global(.top4TiktokIntro p){margin:0;color:#52616f;font-size:14px;font-weight:400;line-height:2}
+
+.shell :global(.top4TiktokLink){margin-top:36px;padding:28px 32px;border:0;border-radius:16px;background:#F1FAFE;gap:32px}
+.shell :global(.top4TiktokIntro h3){font-size:26px;gap:12px;margin-bottom:8px}
+.shell :global(.top4TiktokIntro h3 img){width:40px;height:40px}
+.shell :global(.top4TiktokButton){padding:16px 28px;border:0;background:#0E5FA3;color:#FFFFFF;font-size:14px}
+@media(max-width:700px){.shell :global(.top4TiktokLink){padding:24px;gap:20px}.shell :global(.top4TiktokIntro h3){font-size:24px}}
+.shell :global(.top4SocialLabel){flex-wrap:nowrap;align-items:center;gap:16px}
+.shell :global(.top4SocialLabel h3),.shell :global(.top4SocialLabel>span){flex-shrink:0;white-space:nowrap}
+@media(max-width:600px){.shell :global(.top4SocialLabel){gap:10px}.shell :global(.top4SocialLabel>span){font-size:11px}}
+
+/* 詳細リンクは余白・枠線・小さな矢印をそろえる。 */
+.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){display:flex;align-items:center;justify-content:space-between;gap:28px;width:230px;min-width:0;max-width:100%;min-height:56px;padding:12px 16px 12px 24px;border:1px solid #b9d7e8;border-radius:12px;background:#FFFFFF;color:#0E5FA3;font-size:13px;font-weight:500;line-height:1.8;text-decoration:none;transition:background .2s,border-color .2s,box-shadow .2s}
+.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){display:block;position:relative;flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#F1FAFE;font-size:0;color:#0E5FA3}
+.shell :global(.top4AboutDetails>a>span)::before,.shell :global(.top4ServiceText>a>span)::before,.shell :global(.top4RecruitCopy>a>span)::before,.shell :global(.top4News header>a>span)::before{content:"";position:absolute;left:8px;top:14px;width:13px;border-top:1px solid currentColor}
+.shell :global(.top4AboutDetails>a>span)::after,.shell :global(.top4ServiceText>a>span)::after,.shell :global(.top4RecruitCopy>a>span)::after,.shell :global(.top4News header>a>span)::after{content:"";position:absolute;right:8px;top:12px;width:5px;height:5px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.shell :global(.top4AboutDetails>a:hover),.shell :global(.top4ServiceText>a:hover),.shell :global(.top4RecruitCopy>a:hover),.shell :global(.top4News header>a:hover){background:#F1FAFE;border-color:#0E5FA3;color:#0E5FA3;box-shadow:0 4px 14px #0E5FA308;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){transition:none}}
+
+.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){border-color:#0E5FA3;background:#0E5FA3;color:#FFFFFF;box-shadow:0 5px 16px #0E5FA318}
+.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){background:#3DB8F5;color:#FFFFFF}
+.shell :global(.top4AboutDetails>a:hover),.shell :global(.top4ServiceText>a:hover),.shell :global(.top4RecruitCopy>a:hover),.shell :global(.top4News header>a:hover){border-color:#0E5FA3;background:#0E5FA3;color:#FFFFFF;box-shadow:0 8px 22px #0E5FA32b}
+
+/* 白いラベル面と、右端の青い矢印面を一体にする。 */
+.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){width:250px;min-height:56px;padding:0 0 0 24px;gap:20px;overflow:hidden;border:1px solid #DDF2FD;border-radius:8px;background:#FFFFFF;color:#0E5FA3;box-shadow:none}
+.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){align-self:stretch;width:56px;height:auto;min-height:56px;border-radius:0;background:#0E5FA3;color:#FFFFFF}
+.shell :global(.top4AboutDetails>a>span)::before,.shell :global(.top4ServiceText>a>span)::before,.shell :global(.top4RecruitCopy>a>span)::before,.shell :global(.top4News header>a>span)::before{left:20px;top:50%;width:15px}
+.shell :global(.top4AboutDetails>a>span)::after,.shell :global(.top4ServiceText>a>span)::after,.shell :global(.top4RecruitCopy>a>span)::after,.shell :global(.top4News header>a>span)::after{right:20px;top:calc(50% - 2px)}
+.shell :global(.top4AboutDetails>a:hover),.shell :global(.top4ServiceText>a:hover),.shell :global(.top4RecruitCopy>a:hover),.shell :global(.top4News header>a:hover){background:#F1FAFE;color:#0E5FA3;border-color:#0E5FA3;box-shadow:none}
+
+/* 詳細ボタンは中央の文字と細い枠線だけで整える。 */
+.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){justify-content:center;width:240px;min-height:54px;padding:14px 24px;gap:0;border:1px solid #0E5FA3;border-radius:6px;background:#FFFFFF;color:#0E5FA3;font-size:13px;font-weight:500;letter-spacing:.04em;box-shadow:none;text-align:center}
+.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){display:none}
+.shell :global(.top4AboutDetails>a:hover),.shell :global(.top4ServiceText>a:hover),.shell :global(.top4RecruitCopy>a:hover),.shell :global(.top4News header>a:hover){background:#F1FAFE;color:#0E5FA3;border-color:#0E5FA3;box-shadow:none;text-decoration:none}
+
+/* 丸い矢印の背景が、ホバー・キーボードフォーカスで横に広がる。 */
+.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){position:relative;isolation:isolate;justify-content:center;width:240px;min-height:50px;padding:13px 12px 13px 56px;overflow:visible;border:0;border-radius:26px;background:transparent;color:#0E5FA3;letter-spacing:.02em;line-height:24px;box-shadow:none;transition:color .45s cubic-bezier(.65,0,.076,1)}
+.shell :global(.top4AboutDetails>a)::before,.shell :global(.top4ServiceText>a)::before,.shell :global(.top4RecruitCopy>a)::before,.shell :global(.top4News header>a)::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:50px;border-radius:26px;background:#0E5FA3;transition:width .45s cubic-bezier(.65,0,.076,1)}
+.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){display:block;position:absolute;left:0;top:0;bottom:0;width:50px;height:50px;min-height:0;border-radius:0;background:transparent;color:#FFFFFF;font-size:0;align-self:auto;transition:transform .45s cubic-bezier(.65,0,.076,1)}
+.shell :global(.top4AboutDetails>a>span)::before,.shell :global(.top4ServiceText>a>span)::before,.shell :global(.top4RecruitCopy>a>span)::before,.shell :global(.top4News header>a>span)::before{left:15px;top:25px;width:18px;border-top:1.5px solid currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.65,0,.076,1)}
+.shell :global(.top4AboutDetails>a>span)::after,.shell :global(.top4ServiceText>a>span)::after,.shell :global(.top4RecruitCopy>a>span)::after,.shell :global(.top4News header>a>span)::after{right:18px;top:21px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.shell :global(.top4AboutDetails>a:hover),.shell :global(.top4ServiceText>a:hover),.shell :global(.top4RecruitCopy>a:hover),.shell :global(.top4News header>a:hover),.shell :global(.top4AboutDetails>a:focus-visible),.shell :global(.top4ServiceText>a:focus-visible),.shell :global(.top4RecruitCopy>a:focus-visible),.shell :global(.top4News header>a:focus-visible){background:transparent;color:#FFFFFF;box-shadow:none}
+.shell :global(.top4AboutDetails>a:hover)::before,.shell :global(.top4ServiceText>a:hover)::before,.shell :global(.top4RecruitCopy>a:hover)::before,.shell :global(.top4News header>a:hover)::before,.shell :global(.top4AboutDetails>a:focus-visible)::before,.shell :global(.top4ServiceText>a:focus-visible)::before,.shell :global(.top4RecruitCopy>a:focus-visible)::before,.shell :global(.top4News header>a:focus-visible)::before{width:100%}
+.shell :global(.top4AboutDetails>a:hover>span),.shell :global(.top4ServiceText>a:hover>span),.shell :global(.top4RecruitCopy>a:hover>span),.shell :global(.top4News header>a:hover>span),.shell :global(.top4AboutDetails>a:focus-visible>span),.shell :global(.top4ServiceText>a:focus-visible>span),.shell :global(.top4RecruitCopy>a:focus-visible>span),.shell :global(.top4News header>a:focus-visible>span){transform:translateX(8px)}
+.shell :global(.top4AboutDetails>a:hover>span)::before,.shell :global(.top4ServiceText>a:hover>span)::before,.shell :global(.top4RecruitCopy>a:hover>span)::before,.shell :global(.top4News header>a:hover>span)::before,.shell :global(.top4AboutDetails>a:focus-visible>span)::before,.shell :global(.top4ServiceText>a:focus-visible>span)::before,.shell :global(.top4RecruitCopy>a:focus-visible>span)::before,.shell :global(.top4News header>a:focus-visible>span)::before{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4AboutDetails>a)::before,.shell :global(.top4ServiceText>a)::before,.shell :global(.top4RecruitCopy>a)::before,.shell :global(.top4News header>a)::before,.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){transition:none}}
+
+/* 通常時から背景を横いっぱいに表示する。 */
+.shell :global(.top4AboutDetails>a),.shell :global(.top4ServiceText>a),.shell :global(.top4RecruitCopy>a),.shell :global(.top4News header>a){color:#FFFFFF}
+.shell :global(.top4AboutDetails>a)::before,.shell :global(.top4ServiceText>a)::before,.shell :global(.top4RecruitCopy>a)::before,.shell :global(.top4News header>a)::before{width:100%;transition:background .25s ease}
+.shell :global(.top4AboutDetails>a>span)::before,.shell :global(.top4ServiceText>a>span)::before,.shell :global(.top4RecruitCopy>a>span)::before,.shell :global(.top4News header>a>span)::before{transform:scaleX(1)}
+.shell :global(.top4AboutDetails>a:hover)::before,.shell :global(.top4ServiceText>a:hover)::before,.shell :global(.top4RecruitCopy>a:hover)::before,.shell :global(.top4News header>a:hover)::before{background:#3DB8F5}
+.shell :global(.top4AboutDetails>a:hover>span),.shell :global(.top4ServiceText>a:hover>span),.shell :global(.top4RecruitCopy>a:hover>span),.shell :global(.top4News header>a:hover>span){transform:none}
+.shell :global(.top4AboutDetails>a>span),.shell :global(.top4ServiceText>a>span),.shell :global(.top4RecruitCopy>a>span),.shell :global(.top4News header>a>span){left:7px;top:7px;bottom:auto;width:36px;height:36px;border-radius:50%;background:#FFFFFF;color:#0E5FA3}
+.shell :global(.top4AboutDetails>a>span)::before,.shell :global(.top4ServiceText>a>span)::before,.shell :global(.top4RecruitCopy>a>span)::before,.shell :global(.top4News header>a>span)::before{left:9px;top:18px;width:17px}
+.shell :global(.top4AboutDetails>a>span)::after,.shell :global(.top4ServiceText>a>span)::after,.shell :global(.top4RecruitCopy>a>span)::after,.shell :global(.top4News header>a>span)::after{right:10px;top:14px}
+.shell :global(.top4AboutDetails>a)::before,.shell :global(.top4ServiceText>a)::before,.shell :global(.top4RecruitCopy>a)::before,.shell :global(.top4News header>a)::before{background:#3DB8F5}
+.shell :global(.top4AboutDetails>a:hover)::before,.shell :global(.top4ServiceText>a:hover)::before,.shell :global(.top4RecruitCopy>a:hover)::before,.shell :global(.top4News header>a:hover)::before,.shell :global(.top4AboutDetails>a:focus-visible)::before,.shell :global(.top4ServiceText>a:focus-visible)::before,.shell :global(.top4RecruitCopy>a:focus-visible)::before,.shell :global(.top4News header>a:focus-visible)::before{background:#0E5FA3}
+
+/* STRENGTHは段差と軽いバウンドでPOPに。本文自体は動かさない。 */
+.shell :global(.top4StrengthGrid){align-items:stretch;padding-bottom:96px;gap:28px}
+.shell :global(.top4StrengthGrid article){position:relative;padding:20px 20px 24px;border:2px solid #DDF2FD;border-radius:24px;background:#FFFFFF;box-shadow:6px 7px 0 #DDF2FD;transform-origin:50% 85%}
+.shell :global(.top4StrengthGrid article:nth-child(2)){top:36px}
+.shell :global(.top4StrengthGrid article:nth-child(3)){top:72px}
+.shell :global(.top4StrengthArt){aspect-ratio:1.45;margin-bottom:20px;border-radius:16px}
+.shell :global(.top4StrengthNumber){display:grid;width:48px;height:48px;border-radius:50%;place-items:center;background:#3DB8F5;color:#FFFFFF;font-size:20px}
+.shell :global(.top4PopVisible .top4StrengthGrid article){animation:top4StrengthPop .65s both}
+.shell :global(.top4PopVisible .top4StrengthGrid article:nth-child(2)){animation-delay:.15s}
+.shell :global(.top4PopVisible .top4StrengthGrid article:nth-child(3)){animation-delay:.3s}
+@keyframes top4StrengthPop{0%{transform:translateY(32px) scale(.86)}55%{transform:translateY(-10px) scale(1.035)}78%{transform:translateY(3px) scale(.985)}100%{transform:translateY(0) scale(1)}}
+@media(max-width:800px){.shell :global(.top4StrengthGrid){gap:28px;padding-right:6px;padding-bottom:24px}.shell :global(.top4StrengthGrid article:nth-child(2)),.shell :global(.top4StrengthGrid article:nth-child(3)){top:0;margin-top:0}}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4PopVisible .top4StrengthGrid article){animation:none}}
+.shell :global(.top4AboutNumbers strong){font-variant-numeric:tabular-nums}
+
+.shell :global(.top4AboutNumbers strong){color:#3DB8F5}
+
+.shell :global(#onestop .top4OneStopLabel){margin:0;color:#0E5FA3;font-family:Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.8;letter-spacing:.14em;white-space:nowrap}
+
+/* アイコン・縁取り文字・ボタンでTikTokの紹介バナーを構成する。 */
+.shell :global(.top4TiktokBanner){display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:28px;margin-top:40px;padding:32px 28px;border-top:8px solid #222222;border-bottom:8px solid #222222;border-radius:0;background:#FFFFFF}
+.shell :global(.top4TiktokBadge){display:grid;width:140px;height:140px;border-radius:50%;overflow:hidden;background:#000000;place-items:center}
+.shell :global(.top4TiktokBadge img){display:block;width:100%;height:100%;object-fit:contain}
+.shell :global(.top4TiktokBanner .top4TiktokBrand){margin:0 0 6px;color:#222222;font-family:Arial,sans-serif;font-size:clamp(16px,1.8vw,24px);font-weight:500;line-height:1.4;letter-spacing:0}
+.shell :global(.top4TiktokBanner h3){display:block;margin:0 0 10px;color:transparent;-webkit-text-stroke:1.5px #222222;font-family:Arial,sans-serif;font-size:clamp(48px,5.8vw,80px);font-weight:700;line-height:1;letter-spacing:-.035em}
+.shell :global(.top4TiktokBanner .top4TiktokIntro>p:last-child){font-size:12px;line-height:1.8}
+.shell :global(.top4TiktokBanner .top4TiktokButton){padding:15px 22px;border:1px solid #222222;border-radius:999px;background:#222222;color:#FFFFFF;white-space:nowrap;font-size:13px}
+@media(max-width:1100px){.shell :global(.top4TiktokBanner){grid-template-columns:110px minmax(0,1fr);gap:24px}.shell :global(.top4TiktokBadge){width:110px;height:110px}.shell :global(.top4TiktokBanner .top4TiktokButton){grid-column:2;justify-self:start}}
+@media(max-width:600px){.shell :global(.top4TiktokBanner){grid-template-columns:76px minmax(0,1fr);gap:20px 16px;padding:24px 0;border-top-width:5px;border-bottom-width:5px}.shell :global(.top4TiktokBadge){width:76px;height:76px}.shell :global(.top4TiktokBanner h3){font-size:46px;-webkit-text-stroke:1px #222222}.shell :global(.top4TiktokBanner .top4TiktokBrand){font-size:14px}.shell :global(.top4TiktokBanner .top4TiktokIntro>p:last-child){font-size:11px}.shell :global(.top4TiktokBanner .top4TiktokButton){grid-column:1/-1;justify-self:end}}
+
+@media(min-width:601px) and (max-width:1100px){
+.shell :global(.top4TiktokBanner){grid-template-columns:88px minmax(0,1fr) auto;gap:20px}
+.shell :global(.top4TiktokBadge){width:88px;height:88px}
+.shell :global(.top4TiktokBanner .top4TiktokButton){grid-column:auto;justify-self:end;padding:14px 18px;font-size:12px}
+.shell :global(.top4TiktokBanner h3){font-size:clamp(38px,5vw,60px)}
+}
+
+.shell :global(.top4TiktokBanner){grid-template-columns:140px auto auto;justify-content:start;gap:28px}
+.shell :global(.top4TiktokBanner .top4TiktokButton){min-height:60px;padding:18px 30px;justify-content:center;font-size:15px}
+@media(min-width:601px) and (max-width:1100px){.shell :global(.top4TiktokBanner){grid-template-columns:88px minmax(0,1fr) auto;gap:18px}.shell :global(.top4TiktokBanner .top4TiktokButton){min-height:56px;padding:16px 22px;font-size:14px}}
+@media(max-width:600px){.shell :global(.top4TiktokBanner){grid-template-columns:76px minmax(0,1fr);gap:20px 16px}.shell :global(.top4TiktokBanner .top4TiktokButton){min-height:52px;padding:14px 26px;font-size:14px}}
+.shell :global(.top4TiktokBanner .top4TiktokIntro){text-align:center;min-width:0}
+.shell :global(.top4TiktokBanner){column-gap:20px}
+@media(min-width:601px){.shell :global(.top4TiktokBanner){grid-template-columns:auto auto auto;justify-content:center}.shell :global(.top4TiktokBanner .top4TiktokIntro){max-width:440px}.shell :global(.top4TiktokBanner .top4TiktokButton){justify-self:start}}
+@media(min-width:601px){.shell :global(.top4TiktokBanner){grid-template-columns:auto minmax(0,1fr) auto;justify-content:stretch}.shell :global(.top4TiktokBanner .top4TiktokIntro){width:100%;max-width:none}.shell :global(.top4TiktokBanner .top4TiktokButton){justify-self:end}}
+@media(min-width:601px){
+.shell :global(.top4TiktokBanner h3){letter-spacing:.05em}
+.shell :global(.top4TiktokBanner .top4TiktokBrand){letter-spacing:.035em}
+}
+.shell :global(.top4TiktokBanner .top4TiktokButton){border:1px solid #222222;border-radius:4px;background:#FFFFFF;color:#222222;box-shadow:none;font-weight:500;letter-spacing:.04em}
+.shell :global(.top4TiktokBanner .top4TiktokButton){position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;min-width:210px;padding:13px 24px 13px 58px;border:1px solid #222222;border-radius:26px;background:#FFFFFF;color:#222222;font-size:13px;font-weight:500;letter-spacing:.02em;line-height:24px}
+.shell :global(.top4TiktokButtonArrow){position:absolute;left:7px;top:6px;display:block;width:36px;height:36px;border-radius:50%;background:#222222;color:#FFFFFF}
+.shell :global(.top4TiktokButtonArrow)::before{content:"";position:absolute;left:9px;top:18px;width:17px;border-top:1.5px solid currentColor}
+.shell :global(.top4TiktokButtonArrow)::after{content:"";position:absolute;right:10px;top:14px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.shell :global(.top4TiktokBanner .top4TiktokButton){background:#222222;color:#FFFFFF}
+.shell :global(.top4TiktokButtonArrow){background:#FFFFFF;color:#222222}
+
+.shell :global(.top4TiktokBanner .top4TiktokButton){position:relative;isolation:isolate;overflow:hidden;min-width:220px;min-height:56px;padding:16px 30px;border:0;border-radius:0;background:#000000;color:#FFFFFF}
+.shell :global(.top4TiktokButtonText){position:relative;z-index:1}
+.shell :global(.top4TiktokBanner .top4TiktokButton)::before{position:absolute;z-index:0;top:0;left:0;width:100px;height:100px;content:"";border-radius:50%;background:#3DB8F5;transform:translate(-80%,-25px);transition:width .5s ease-in-out,height .5s ease-in-out,transform .5s ease-in-out}
+.shell :global(.top4TiktokBanner .top4TiktokButton:hover)::before{width:700px;height:700px;transform:translate(-100px,-300px)}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4TiktokBanner .top4TiktokButton)::before{transition:none}}
+.shell :global(.top4RailSocialPlaceholders>a){display:block;flex-shrink:0;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#FFFFFF}
+.shell :global(.top4Footer .footerSocialPlaceholders>a){display:block;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#FFFFFF}
+.shell :global(.top4InstagramHeading){display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+
+.shell :global(.top4InstagramEmbed){min-width:0}
+.shell :global(.top4InstagramEmbed iframe){display:block;width:100%;height:540px;border:1px solid #DDF2FD;border-radius:12px;background:#FFFFFF}
+.shell :global(.top4InstagramEmbed>a){display:inline-block;margin-top:12px;color:#0E5FA3;font-size:12px;font-weight:400;line-height:1.8;text-underline-offset:4px}
+@media(min-width:701px) and (max-width:1150px){.shell :global(.top4InstagramPosts){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.shell :global(.top4InstagramPosts){grid-template-columns:1fr;gap:28px}.shell :global(.top4InstagramEmbed){width:100%;max-width:420px;justify-self:center}}
+
+/* お知らせは見出しとボタンを左、記事一覧を右にまとめる。 */
+.shell :global(.top4News){display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.shell :global(.top4News>header){margin-bottom:0;text-align:left}
+.shell :global(.top4News header>a){margin-left:0;margin-right:auto}
+/* 投稿は全幅で一列を保ち、収まらないときだけ横へ送る。 */
+.shell :global(.top4InstagramPosts){display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(326px,1fr);gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#0E5FA3 #F1FAFE;padding-bottom:16px}
+.shell :global(.top4InstagramEmbed){width:auto;max-width:none;justify-self:stretch;scroll-snap-align:start}
+@media(max-width:800px){.shell :global(.top4News){grid-template-columns:1fr;gap:28px}}
+@media(max-width:700px){.shell :global(.top4InstagramPosts){grid-auto-columns:minmax(300px,85%);gap:16px}}
+
+/* 採用の画像枠とボタンを一体に見せる。 */
+.shell :global(.top4RecruitBody){position:relative;display:block;padding-bottom:25px}
+.shell :global(.top4RecruitArt){width:100%;min-height:0;aspect-ratio:3.6/1;border-radius:20px;background:#F1FAFE}
+.shell :global(.top4RecruitCopy){position:absolute;right:28px;bottom:0;display:block;padding:8px;border-radius:34px;background:#FFFFFF}
+.shell :global(.top4RecruitCopy>a){margin:0}
+@media(max-width:800px){.shell :global(.top4RecruitArt){aspect-ratio:2.3/1}.shell :global(.top4RecruitCopy){right:16px}}
+@media(max-width:480px){.shell :global(.top4RecruitArt){aspect-ratio:1.9/1}.shell :global(.top4RecruitCopy){right:12px}.shell :global(.top4RecruitCopy>a){width:210px}}
+.shell :global(.top4MessageHeading h2){color:#222222}

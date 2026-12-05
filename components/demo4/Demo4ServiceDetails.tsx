@@ -10,6 +10,7 @@ export type Demo4ServiceItem={
   text:string;
   points?:string[];
   image?:string;
+  href?:string;
 };
 
 /** パーツ「誘導バナー」：関連ページへの横長リンク */
@@ -39,6 +40,7 @@ export function Demo4ServiceDetails({items,related}:{items:Demo4ServiceItem[];re
         <div className={styles.body}>
           <small className={styles.label}>{item.label}</small>
           <h2>{item.title}</h2>
+          {item.href && <Link href={item.href}>詳しく見る →</Link>}
           <p className={styles.lead}>{item.lead}</p>
           <p className={styles.text}>{item.text}</p>
           {item.points&&item.points.length>0&&<ul className={styles.points}>

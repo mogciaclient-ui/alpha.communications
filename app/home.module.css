@@ -155,3 +155,6 @@
 /* NEWS returns to a clean white field after the blue feature section. */
 .page .news{background:#fff;box-shadow:0 0 0 100vmax #fff}
 .page .news>div>a{border:1px solid #dfeaf1;background:#fff}
+
+.page .imagePlaceholder,.page .strength article>.imagePlaceholder{display:grid;place-items:center;background:#edf2f6!important;border:1px solid #dbe3eb;color:#8493a2}
+.imagePlaceholder>span{font-size:12px;font-weight:500;letter-spacing:.2em}

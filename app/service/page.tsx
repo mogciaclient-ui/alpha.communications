@@ -1,3 +1,4 @@
+import { serviceCategories } from "@/components/service-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteEnding } from "@/components/site/SiteEnding";
@@ -10,26 +11,22 @@ import styles from "./service.module.css";
 
 export const metadata: Metadata = {
   title: "サービス案内",
-  description: "オフィスインフラ、経営支援 AXCEL、AIプロダクトの3つのサービスで、仕事と経営のお悩みにお応えします。",
+  description: "ビジネスインフラ、オフィス支援、AIプロダクトの3つのサービスで、仕事と経営のお悩みにお応えします。",
 };
 
-const categories = [
-  { no: "01", title: "オフィスインフラ", description: "電話・複合機・ネットワーク・防犯", href: "#office-infrastructure" },
-  { no: "02", title: "経営支援 AXCEL", description: "売上・新規事業・人材・社内規定", href: "#axcel" },
-  { no: "03", title: "AIプロダクト", description: "事務作業を減らすAIツール", href: "#ai-products" },
-];
+const categories = serviceCategories.map((category,index) => ({...category, no: String(index + 1).padStart(2,"0")}));
 
 const concerns = [
-  { no: "01", tag: "オフィスインフラ", title: "古くなった電話・複合機を見直したい", service: "ビジネスインフラ", href: "/service/category/business_support", tone: "office" },
-  { no: "02", tag: "オフィスインフラ", title: "通信が遅くて、仕事が止まる", service: "ITインフラ", href: "/service/category/it_support", tone: "office" },
-  { no: "03", tag: "オフィスインフラ", title: "セキュリティ対策が十分か分からない", service: "ITインフラ", href: "/service/category/it_support#network-security", tone: "office" },
+  { no: "01", tag: "ビジネスインフラ", title: "古くなった電話・複合機を見直したい", service: "ビジネスインフラ", href: "/service/category/business_support", tone: "office" },
+  { no: "02", tag: "ビジネスインフラ", title: "通信が遅くて、仕事が止まる", service: "ITインフラ", href: "/service/category/it_support", tone: "office" },
+  { no: "03", tag: "ビジネスインフラ", title: "セキュリティ対策が十分か分からない", service: "ITインフラ", href: "/service/detail/network-security", tone: "office" },
   { no: "04", tag: "AXCEL", title: "売上を伸ばしたい、新しい事業を始めたい", service: "経営支援 AXCEL", href: "/service/axcel", tone: "axcel" },
   { no: "05", tag: "AXCEL", title: "人が採れない、社内のルールが整っていない", service: "経営支援 AXCEL", href: "/service/axcel", tone: "axcel" },
   { no: "06", tag: "AIプロダクト", title: "手作業の事務を、もっと減らしたい", service: "AIプロダクト", href: "/service/ai-products", tone: "ai" },
 ];
 
 const officeServices = [
-  { no: "01", en: "OFFICE SUPPORT", title: "幅広いオフィス支援", lead: "オフィス全体を、ひとつの窓口で", body: "照明や空調、電気代の見直しから導入後の保守まで、幅広く対応します。", tags: ["LED照明", "エアコン", "保守"], href: "/service/category/top_support" },
+  { no: "01", en: "OFFICE SUPPORT", title: "幅広いオフィス支援", lead: "オフィス全体を、ひとつの窓口で", body: "アルファ光・アルファ電気・アルファWEBから、LED照明・エアコン・導入後の保守まで対応します。", tags: ["アルファ光", "アルファ電気", "アルファWEB", "LED照明", "エアコン", "保守"], href: "/service/category/top_support" },
   { no: "02", en: "OFFICE EQUIPMENT", title: "オフィス機器", lead: "仕事の土台を、もっと使いやすく", body: "ビジネスフォンや複合機など、毎日の仕事に欠かせない機器を整えます。", tags: ["ビジネスフォン", "複合機・コピー機"], href: "/service/category/business_support" },
   { no: "03", en: "OFFICE SECURITY", title: "オフィスセキュリティ", lead: "情報と空間を、まとめて守る", body: "防犯カメラや入退室管理など、オフィスの安全を守る対策をご提案します。", tags: ["防犯カメラ", "入退室管理", "防犯対策"], href: "/office-security" },
 ];
@@ -53,9 +50,9 @@ const productGroups = [
     en: "NTT WEST PRODUCTS",
     title: "NTT西日本商材",
     products: [
-      { title: "ビジネスフォン", description: "多彩な機能とラインナップで、オフィスの電話環境を整えます。", href: "/service/category/business_support#business-phone" },
-      { title: "複合機・FAX", description: "コピー・プリント・スキャンなど、文書業務を効率化します。", href: "/service/category/business_support#multifunction-printer" },
-      { title: "ネットワークセキュリティ", description: "UTM・サーバー・カメラなどで、大切な情報資産を守ります。", href: "/service/category/it_support#network-security" },
+      { title: "ビジネスフォン", description: "多彩な機能とラインナップで、オフィスの電話環境を整えます。", href: "/service/detail/business-phone" },
+      { title: "複合機・FAX", description: "コピー・プリント・スキャンなど、文書業務を効率化します。", href: "/service/detail/multifunction-printer" },
+      { title: "ネットワークセキュリティ", description: "UTM・サーバー・カメラなどで、大切な情報資産を守ります。", href: "/service/detail/network-security" },
     ],
   },
   {
@@ -63,8 +60,8 @@ const productGroups = [
     en: "ENVIRONMENT",
     title: "環境商材",
     products: [
-      { title: "LED照明", description: "電気代とCO2排出量の削減につながる照明環境をご提案します。", href: "/service/category/top_support#led" },
-      { title: "エアコン", description: "利用状況に合わせて、快適で効率的な空調環境を整えます。", href: "/service/category/top_support#air-conditioner" },
+      { title: "LED照明", description: "電気代とCO2排出量の削減につながる照明環境をご提案します。", href: "/service/detail/led" },
+      { title: "エアコン", description: "利用状況に合わせて、快適で効率的な空調環境を整えます。", href: "/service/detail/air-conditioner" },
     ],
   },
   {
@@ -72,10 +69,9 @@ const productGroups = [
     en: "ALPHA ORIGINAL",
     title: "アルファオリジナル商材",
     products: [
-      { title: "アルファ光", description: "安定した通信品質を保ちながら、通信費の削減を支援します。", href: "/service/category/business_support#alpha-hikari" },
-      { title: "アルファ電気", description: "電気の品質はそのままに、毎月の電気代を見直します。", href: "/service/category/top_support#alpha-denki" },
-      { title: "アルファWEB", description: "経営戦略に合ったホームページの提案・制作・管理を行います。", href: "/service/category/it_support#alpha-web" },
-      { title: "アルファモバイル", description: "利用状況に合った端末と料金プランをご提案します。", href: "/service/category/business_support" },
+      { title: "アルファ光", description: "安定した通信品質を保ちながら、通信費の削減を支援します。", href: "/service/detail/alpha-hikari" },
+      { title: "アルファ電気", description: "電気の品質はそのままに、毎月の電気代を見直します。", href: "/service/detail/alpha-denki" },
+      { title: "アルファWEB", description: "経営戦略に合ったホームページの提案・制作・管理を行います。", href: "/service/detail/alpha-web" },
       { title: "経営支援サービス「AXCEL」", description: "専門スタッフが定期訪問し、さまざまな経営課題を支援します。", href: "/service/axcel" },
     ],
   },
@@ -96,7 +92,7 @@ export default function Demo4ServicePage() {
           <Link href={category.href} key={category.no}>
             <span>{category.no}</span>
             <div><strong>{category.title}</strong><small>{category.description}</small></div>
-            <i aria-hidden="true">↓</i>
+            <i aria-hidden="true">→</i>
           </Link>
         ))}
       </nav>

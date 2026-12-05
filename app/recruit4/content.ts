@@ -1,0 +1,27 @@
+import { tiktokBanner } from "./tiktok";
+import { productIcon } from "../service4/products/icons";
+import { recruitNumberIcon } from "./icons";
+import { html as serviceHtml, css } from "../service4/content";
+import { serviceButtonHtml } from "@/components/ServiceButton";
+import { recruitNumbers } from "./numbers";
+import { daySchedule, interviews, growthItems, requirements, applicationFlow } from "./recruit1-data";
+export { css };
+const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const heading = (label: string, title: string) => `<header class="recruit4Heading"><p class="service4SectionLabel">${label}</p><h2>${title}</h2></header>`;
+const button = (href: string, label: string, icon: string) => `<div class="recruit4Button">${serviceButtonHtml({href,label,icon})}</div>`;
+const hero = `<section class="recruit4Hero" id="top"><nav aria-label="パンくずリスト"><a href="/top4">ホーム</a><span>/</span><span>採用情報</span></nav><div class="recruit4HeroGrid"><div><p class="service4SectionLabel">ALPHA COMMUNICATIONS RECRUIT</p><h1 class="recruit4PopTitle"><span class="recruit4PopLine">ここから始める、</span><span class="recruit4PopAccent">自分らしい挑戦</span></h1><p>NTT西日本の情報機器特約店として、九州・山口のオフィスを支える仲間を募集しています</p><a class="recruit4HeroSns" href="#recruit-social"><span class="recruit4SnsLogos" aria-hidden="true"><img src="/social/instagram.png" alt="" width="30" height="30" /><img src="/social/tiktok.png" alt="" width="30" height="30" /></span><span><small>社員の毎日を発信中</small><strong>Instagram・TikTokをチェック</strong></span></a></div><div class="recruit4HeroArt" aria-hidden="true"></div></div></section>`;
+const numbers = `<section class="recruit4Numbers" id="numbers">${heading("NUMBERS", "数字で見る<span>アルファ</span>")}<p class="recruit4NumbersIntro">気になるアルファのアレコレを、数字でご紹介します</p><div class="recruit4NumberGrid">${recruitNumbers.map(item=>`<article><header class="recruit4NumberHeading"><h3>${escape(item.label)}</h3><span class="recruit4NumberIcon" aria-hidden="true">${recruitNumberIcon(item.label)}</span></header><p class="recruit4Number"><strong>${escape(item.value)}</strong><span>${escape(item.unit)}</span></p>${item.note?`<p class="recruit4NumberNote">${escape(item.note)}</p>`:""}</article>`).join("")}</div></section>`;
+const jobs = `<section id="jobs">${heading("JOB TYPE", "アルファの<span>仕事</span>")}<div class="recruit4Jobs">${[
+  ["01", "SALES", "営業スタッフ", "NTT西日本の情報機器特約店として、一般企業にNTT西日本の情報機器やサービスを提案します。午前にアポイント、午後にお客様先で商談が基本の流れです"],
+  ["02", "ENGINEER", "技術スタッフ", "NTT西日本の情報機器を、お客様のオフィスに設置・工事し、その後の保守メンテナンスまで担当します"],
+].map(([no,label,title,text])=>`<article class="recruit4Job"><div class="recruit4Image" aria-hidden="true"></div><div><div class="recruit4Meta"><span>${no}</span><p>${label}</p></div><h3>${title}</h3><p>${text}</p></div></article>`).join("")}</div></section>`;
+const day = `<section id="day" class="recruit4Day"><div>${heading("ONE DAY", "営業スタッフの<span>1日</span>")}<div class="recruit4DayImage" aria-hidden="true"></div></div><ol class="recruit4Timeline">${daySchedule.map(([time,title,text])=>`<li><time>${escape(time)}</time><div><h3>${escape(title)}</h3><p>${escape(text)}</p></div></li>`).join("")}</ol></section>`;
+const voice = `<section id="voice">${heading("INTERVIEW", "先輩社員の<span>声</span>")}<div class="recruit4InterviewGrid">${interviews.map(([quote,who])=>`<article><div class="recruit4Portrait" aria-hidden="true"></div><h3>${escape(quote)}</h3><p>${escape(who)}</p></article>`).join("")}</div></section>`;
+const growth = `<section id="growth">${heading("GROWTH", "未経験でも、<span>育つ仕組み</span>")}<div class="recruit4GrowthGrid">${growthItems.map(([no,title,text])=>`<article><span>${escape(no)}</span><h3>${escape(title)}</h3><p>${escape(text)}</p></article>`).join("")}</div>${button("/recruit/training","詳しく見る",productIcon("ai-training",""))}</section>`;
+const requirementsSection = `<section id="req">${heading("REQUIREMENTS", "募集要項")}<dl class="recruit4Requirements">${requirements.map(([label,text])=>`<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join("")}</dl></section>`;
+const flow = `<section id="flow">${heading("FLOW", "応募から<span>入社</span>まで")}<ol class="recruit4Flow">${applicationFlow.map(([step,title,text])=>`<li><div><small>${escape(step)}</small><h3>${escape(title)}</h3></div><p>${escape(text)}</p></li>`).join("")}</ol></section>`;
+const social = `<section class="recruit4Social" id="recruit-social">${heading("INSTAGRAM", "Instagramを<span>チェック</span>")}<p>働く人や職場の雰囲気を、Instagramでご紹介しています</p><div class="recruit4Instagram">${["DejYIIWE6NY","De1ZsOyk94y","DfHbYJgk4qT"].map((id,index)=>`<iframe src="https://www.instagram.com/p/${id}/embed/" title="アルファのInstagram投稿 ${index+1}" loading="lazy" allowtransparency="true"></iframe>`).join("")}</div>${button("https://www.instagram.com/alpha_commu_recruit/", "Instagramを見る", '<img src="/social/instagram.png" alt="" width="24" height="24" />')}${tiktokBanner}</section>`;
+const entry = `<section id="entry"><div class="recruit4Entry"><div>${heading("ENTRY", "九州のオフィスを、<br><span>いっしょに支えませんか</span>")}</div><div class="recruit4EntryButtons">${button("/contact", "新卒採用エントリー", recruitNumberIcon("平均年齢"))}${button("/contact", "中途採用エントリー", productIcon("axcel", ""))}</div></div></section>`;
+const prefix = serviceHtml.slice(0, serviceHtml.indexOf('<section id="top"'));
+const footer = serviceHtml.slice(serviceHtml.indexOf('<footer'));
+export const html = prefix + hero + numbers + jobs + day + voice + growth + requirementsSection + flow + social + entry + footer;
