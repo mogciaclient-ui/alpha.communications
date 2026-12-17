@@ -109,6 +109,33 @@
   animation: copyFloatIn 2s cubic-bezier(.22, 1, .36, 1) 2.2s both;
 }
 
+/* top4では英字、見出し、説明文を順番に表示する。 */
+.hero .inner.staggeredCopy {
+  animation: none;
+}
+.staggeredCopy > * {
+  animation: copySlideIn 1.6s cubic-bezier(.22, 1, .36, 1) 2.2s both;
+}
+.staggeredCopy > h1 {
+  animation-delay: 2.65s;
+}
+.staggeredCopy > .regionalDescription {
+  animation-delay: 3.1s;
+}
+
+@keyframes copySlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
 @keyframes copyFloatIn {
   from {
     opacity: 0;
@@ -123,11 +150,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .inner {
+  .hero .inner,
+  .staggeredCopy > * {
     animation: none;
   }
 }
 
-.left .inner .regionalHeading{font-size:clamp(22px,3vw,42px);line-height:1.55;letter-spacing:.02em;font-weight:700}
+.left .inner .regionalHeading{font-size:clamp(20px,2.7vw,38px);line-height:1.55;letter-spacing:.02em;font-weight:700}
 .left .inner .regionalHeading span{font-size:inherit}
 .left .inner .regionalDescription{margin-top:20px;font-size:clamp(14px,1.55vw,20px);font-weight:500;line-height:1.9;letter-spacing:.03em}
+
+.staggeredCopy[data-copy-complete="true"] > * {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

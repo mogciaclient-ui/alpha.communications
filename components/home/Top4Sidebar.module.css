@@ -320,7 +320,11 @@
 .shell :global(.top4ServiceText>a){display:flex;width:170px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #0E5FA3;color:#0E5FA3;font-size:13px;font-weight:500}
 .shell :global(.top4ServiceText>a:hover){color:#222222}
 .shell :global(.top4ServiceArt){width:100%;aspect-ratio:1;border-radius:50%;background:#FFFFFF}
+.shell :global(.top4ServiceArtImage){border-radius:50%;overflow:hidden}
+.shell :global(.top4ServiceArtImage img){display:block;width:100%;height:100%;object-fit:contain}
 .shell :global(.top4ServicePanel03 .top4ServiceArt){background:#F1FAFE}
+.shell :global(.top4ServicePanel03 .top4ServiceArtImage){padding:20px;box-sizing:border-box}
+.shell :global(.top4ServicePanel03 .top4ServiceArtImage img){mix-blend-mode:multiply}
 @media(max-width:800px){
 .shell :global(.top4Services){padding:24px 24px 56px}
 .shell :global(.top4Services>header){flex-direction:column;gap:18px}
@@ -640,7 +644,7 @@
 .shell :global(.top4TiktokBanner .top4TiktokButton){background:#222222;color:#FFFFFF}
 .shell :global(.top4TiktokButtonArrow){background:#FFFFFF;color:#222222}
 
-.shell :global(.top4TiktokBanner .top4TiktokButton){position:relative;isolation:isolate;overflow:hidden;min-width:220px;min-height:56px;padding:16px 30px;border:0;border-radius:0;background:#000000;color:#FFFFFF}
+.shell :global(.top4TiktokBanner .top4TiktokButton){position:relative;isolation:isolate;overflow:hidden;min-width:220px;min-height:56px;padding:16px 30px;border:0;border-radius:999px;background:#000000;color:#FFFFFF}
 .shell :global(.top4TiktokButtonText){position:relative;z-index:1}
 .shell :global(.top4TiktokBanner .top4TiktokButton)::before{position:absolute;z-index:0;top:0;left:0;width:100px;height:100px;content:"";border-radius:50%;background:#3DB8F5;transform:translate(-80%,-25px);transition:width .5s ease-in-out,height .5s ease-in-out,transform .5s ease-in-out}
 .shell :global(.top4TiktokBanner .top4TiktokButton:hover)::before{width:700px;height:700px;transform:translate(-100px,-300px)}
@@ -668,8 +672,62 @@
 /* 採用の画像枠とボタンを一体に見せる。 */
 .shell :global(.top4RecruitBody){position:relative;display:block;padding-bottom:25px}
 .shell :global(.top4RecruitArt){width:100%;min-height:0;aspect-ratio:3.6/1;border-radius:20px;background:#F1FAFE}
+.shell :global(.top4RecruitArt.top4RecruitArtImage){aspect-ratio:auto;overflow:hidden;background:#FFFFFF;border:2px solid #DDF2FD;box-sizing:border-box}
+.shell :global(.top4RecruitArtImage img){display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
 .shell :global(.top4RecruitCopy){position:absolute;right:28px;bottom:0;display:block;padding:8px;border-radius:34px;background:#FFFFFF}
 .shell :global(.top4RecruitCopy>a){margin:0}
 @media(max-width:800px){.shell :global(.top4RecruitArt){aspect-ratio:2.3/1}.shell :global(.top4RecruitCopy){right:16px}}
 @media(max-width:480px){.shell :global(.top4RecruitArt){aspect-ratio:1.9/1}.shell :global(.top4RecruitCopy){right:12px}.shell :global(.top4RecruitCopy>a){width:210px}}
 .shell :global(.top4MessageHeading h2){color:#222222}
+
+/* それぞれの個性が伝わる採用イラストを、コピーと並べて見せる。 */
+.shell :global(.top4Recruit.top4RecruitShowcase){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;gap:clamp(24px,4vw,64px);padding:64px clamp(24px,4vw,64px);background:#FFFFFF;border-top:1px solid #DDF2FD;border-bottom:1px solid #DDF2FD}
+.shell :global(.top4RecruitShowcase>header){margin:0;text-align:left}
+.shell :global(.top4RecruitShowcase h2){font-size:clamp(28px,2.8vw,40px);line-height:1.6}
+.shell :global(.top4RecruitShowcase h2 span){display:block}
+.shell :global(.top4RecruitShowcase .top4RecruitBody){padding:0;min-width:0}
+.shell :global(.top4RecruitShowcase .top4RecruitArtImage){padding:0;border-radius:0;border:0;box-shadow:none}
+.shell :global(.top4RecruitShowcase .top4RecruitCopy){position:static;display:block;margin-top:32px;padding:0;border-radius:0;background:transparent}
+@media(max-width:1000px){.shell :global(.top4Recruit.top4RecruitShowcase){grid-template-columns:1fr;gap:32px}.shell :global(.top4RecruitShowcase .top4RecruitBody){width:100%;max-width:680px;justify-self:center}}
+@media(max-width:480px){.shell :global(.top4Recruit.top4RecruitShowcase){padding:40px 24px}}
+
+/* TikTokの案内はSNSセクションの補足として穏やかにまとめる。 */
+.shell :global(.top4TiktokBanner){grid-template-columns:64px minmax(0,1fr) auto;gap:24px;margin-top:36px;padding:28px 0;border-top:1px solid #DDF2FD;border-bottom:1px solid #DDF2FD;background:#FFFFFF}
+.shell :global(.top4TiktokBanner .top4TiktokBadge){width:64px;height:64px;border-radius:16px}
+.shell :global(.top4TiktokBanner .top4TiktokIntro){text-align:left}
+.shell :global(.top4TiktokBanner .top4TiktokBrand){margin:0 0 6px;color:#52616f;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:.04em}
+.shell :global(.top4TiktokBanner h3){margin:0 0 8px;color:#0E5FA3;-webkit-text-stroke:0;font-size:28px;font-weight:500;line-height:1.3;letter-spacing:.01em}
+.shell :global(.top4TiktokBanner .top4TiktokIntro>p:last-child){color:#52616f;font-size:13px;line-height:1.9}
+@media(max-width:800px){.shell :global(.top4TiktokBanner){grid-template-columns:56px minmax(0,1fr);gap:18px 20px}.shell :global(.top4TiktokBanner .top4TiktokBadge){width:56px;height:56px}}
+@media(max-width:480px){.shell :global(.top4TiktokBanner){padding:24px 0}.shell :global(.top4TiktokBanner h3){font-size:26px}}
+@media(max-width:800px){.shell :global(.top4TiktokBanner .top4TiktokButton){grid-column:1/-1;justify-self:end}}
+
+.shell :global(.top4TiktokBanner){padding:28px 32px;border:0;border-radius:16px;background:#F1FAFE}
+@media(max-width:480px){.shell :global(.top4TiktokBanner){padding:24px 20px}}
+
+.shell :global(.top4MessageScene){grid-template-rows:auto}
+.shell :global(.top4MessageHeading){grid-row:1}
+.shell :global(.top4MessageMainArt){grid-row:1;margin-top:0}
+@media(max-width:760px){.shell :global(.top4MessageHeading){grid-row:2}.shell :global(.top4MessageMainArt){grid-column:1/-1;grid-row:1}}
+
+.shell :global(.top4Recruit.top4RecruitShowcase){border-top:0;border-bottom:0}
+
+/* 支給イラストは再表示できるように残し、いったん非表示にする。 */
+.shell :global(.top4ServiceArtImage img),
+.shell :global(.top4RecruitArtImage img){display:none}
+
+.shell :global(.top4RecruitArtImage img){display:block;visibility:hidden}
+
+.shell :global(.top4RecruitShowcase .top4RecruitArtImage){background:#F1FAFE}
+.shell :global(.top4InitiativeCopy){position:relative;padding-right:48px;min-height:64px}
+.shell :global(.top4InitiativeCopy>.top4InitiativeArrow){display:grid;place-items:center;right:0;top:24px;transform:none;width:36px;height:36px;border:1px solid #DDF2FD;border-radius:50%;background:#F1FAFE;color:#0E5FA3;font-size:20px;line-height:1;transition:background .2s,color .2s,border-color .2s}
+.shell :global(.top4InitiativeCards>a:hover .top4InitiativeArrow),.shell :global(.top4InitiativeCards>a:focus-visible .top4InitiativeArrow){background:#0E5FA3;border-color:#0E5FA3;color:#FFFFFF}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4InitiativeCopy>.top4InitiativeArrow){transition:none}}
+
+.shell :global(.top4InitiativeCopy){padding-right:0}
+.shell :global(.top4InitiativeTitle){display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.shell :global(.top4InitiativeTitle h3){margin:0}
+.shell :global(.top4InitiativeTitle>.top4InitiativeArrow){display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:1px solid #DDF2FD;border-radius:50%;background:#F1FAFE;color:#0E5FA3;font-size:18px;line-height:1;transition:background .2s,color .2s,border-color .2s}
+@media(prefers-reduced-motion:reduce){.shell :global(.top4InitiativeTitle>.top4InitiativeArrow){transition:none}}
+
+.shell :global(.top4InitiativeTitle){padding-right:64px}

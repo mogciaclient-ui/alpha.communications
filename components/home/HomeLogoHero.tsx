@@ -186,21 +186,36 @@ export function HomeLogoHero({ variant, draw = "D1", loop = variant !== "2-1", l
     const frame = (now: number) => {
       if (start === null) start = now;
       lastRendered = elapsed + (now - start) / 1000;
+      if (regionalCopy && !loop && lastRendered >= 6) {
+        lastRendered = 6;
+        render(6);
+        return;
+      }
       render(lastRendered);
       raf = requestAnimationFrame(frame);
     };
+    // top4はスクロールに連動させず、一度だけ描画して静止する。
+    if (regionalCopy && !loop) {
+      raf = requestAnimationFrame(frame);
+      return () => cancelAnimationFrame(raf);
+    }
     // 表示外では停止。繰り返さないロゴは再入場しても描画状態を保つ。
     const io = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(raf);
       elapsed = loop ? 0 : lastRendered;
+      if (regionalCopy && !loop && !entry.isIntersecting && lastRendered > 0) {
+        elapsed = lastRendered = 6;
+        render(6);
+      }
       if (entry.isIntersecting) {
+        if (regionalCopy && !loop && lastRendered >= 6) return;
         start = null;
         raf = requestAnimationFrame(frame);
       }
     }, { threshold: 0.35 });
     if (sectionRef.current) io.observe(sectionRef.current);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [variant, draw, loop, uid, lineColor]);
+  }, [variant, draw, loop, uid, lineColor, regionalCopy]);
 
   const cfg = VARIANTS[variant];
   const id = (s: string) => `${uid}-${s}`;
@@ -238,9 +253,13 @@ export function HomeLogoHero({ variant, draw = "D1", loop = variant !== "2-1", l
         </svg>
       </div>
 
-      <div className={`heroInner ${styles.inner}`}>
+      <div className={`heroInner ${styles.inner} ${regionalCopy ? styles.staggeredCopy : ""}`} onAnimationEnd={regionalCopy ? (event) => {
+        if (event.target === event.currentTarget.lastElementChild) {
+          event.currentTarget.dataset.copyComplete = "true";
+        }
+      } : undefined}>
         <p className="heroEnglish"><em>A</em>lpha <em>C</em>ommunications</p>
-        {regionalCopy ? <><h1 className={styles.regionalHeading}>九州・山口の未来に、<span>プラスアルファ</span></h1><p className={styles.regionalDescription}>揺るぎないインフラと、柔軟なコミュニケーションで地域の一社一社と向き合い<br />新しい可能性をつないでいく</p></> : <><h1>九州の企業を支える<br /><span>オフィスの総合パートナー</span></h1><p>NTT西日本 情報機器特約店　アルファコミュニケーションズ</p></>}
+        {regionalCopy ? <><h1 className={styles.regionalHeading}>九州・山口の未来に、<span>プラスアルファを</span></h1><p className={styles.regionalDescription}>ビジネスを支えるインフラから、気軽に相談できるコミュニケーションまで<br />地域の身近なパートナーとして、オフィスの「困った」にお応えします</p></> : <><h1>九州の企業を支える<br /><span>オフィスの総合パートナー</span></h1><p>NTT西日本 情報機器特約店　アルファコミュニケーションズ</p></>}
       </div>
       <div className="scroll">SCROLL <span /></div>
 
